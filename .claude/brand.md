@@ -43,6 +43,26 @@ Clean, editorial, minimal. Large type does the work — no decorative elements.
 Lots of whitespace. Black CTAs, no color noise. Inspired by Notion, Framer, Linear light mode.
 
 ## Brand Assets
-Assets live in `/public/brand/`. Run `/sprintt-dev:brand-sync` after adding files.
 
-[This section is auto-populated by brand-sync]
+### Headshot
+- `public/brand/headshots/ricardo-ramirez-product-builder.jpg` — primary photo, use in About section
+
+### Sprintt Logos
+Use the **black** variant on Chalk background (off-white). Use **white** on dark surfaces.
+
+| Variant | SVG | PNG |
+|---|---|---|
+| Black (no bg) | `logos/svg/Black logo - no background.svg` | `logos/png/Black logo - no background.png` |
+| Color (blue icon + dark text) | `logos/svg/Color logo - no background.svg` | `logos/png/Color logo - no background.png` |
+| White (no bg) | `logos/svg/White logo - no background.svg` | `logos/png/White logo - no background.png` |
+| Color with bg | `logos/svg/Color logo with background.svg` | `logos/png/Color logo with background.png` |
+
+Prefer SVG for UI. Use PNG as fallback.
+
+### Favicons
+- `logos/Favicons/browser.png` — standard favicon
+- `logos/Favicons/iPhone.png` — Apple touch icon
+- `logos/Favicons/Android.png` — Android icon
+
+### OG Image
+- `public/brand/og-image.png` — 1200×630, used for social sharing previews
