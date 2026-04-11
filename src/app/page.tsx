@@ -13,7 +13,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="flex flex-col justify-center min-h-screen px-8 max-w-5xl mx-auto pt-24">
-        <p className="text-sm text-muted tracking-widest uppercase mb-6">Product Manager · Builder · Leader</p>
+        <p className="text-sm text-muted tracking-widest uppercase mb-6">Product Builder · Founder & Lead AI Consultant</p>
         <h1 className="text-6xl md:text-8xl font-semibold tracking-tight text-foreground leading-none mb-8">
           Ricardo<br />Ramirez
         </h1>
@@ -89,7 +89,7 @@ export default function Home() {
       <footer className="px-8 py-8 border-t border-border">
         <div className="max-w-5xl mx-auto flex items-center justify-between text-xs text-muted">
           <span>© {new Date().getFullYear()} Ricardo Ramirez</span>
-          <a href="https://linkedin.com/in/ricardoramirez" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/rdr7" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">LinkedIn</a>
         </div>
       </footer>
     </main>
