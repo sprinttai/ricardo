@@ -29,32 +29,34 @@ export function GuideTOC({ items }: { items: TOCItem[] }) {
   }, [items]);
 
   return (
-    <nav
-      aria-label="Table of contents"
-      className="sticky top-28 hidden lg:block"
-    >
-      <p className="text-[11px] font-mono text-muted tracking-[0.22em] uppercase mb-5">
-        In this guide
-      </p>
-      <ol className="space-y-2 border-l border-border">
-        {items.map((i) => (
-          <li key={i.id}>
-            <a
-              href={`#${i.id}`}
-              className={`group block pl-4 -ml-px py-1 text-sm transition-colors border-l-2 ${
-                active === i.id
-                  ? "text-foreground border-foreground"
-                  : "text-muted border-transparent hover:text-foreground"
-              }`}
-            >
-              <span className="font-mono text-[11px] tracking-wider mr-2 opacity-60">
-                {i.index}
-              </span>
-              {i.label}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <div className="hidden lg:block">
+      <nav
+        aria-label="Table of contents"
+        className="sticky top-28"
+      >
+        <p className="text-[11px] font-mono text-muted tracking-[0.22em] uppercase mb-5">
+          In this guide
+        </p>
+        <ol className="space-y-2 border-l border-border">
+          {items.map((i) => (
+            <li key={i.id}>
+              <a
+                href={`#${i.id}`}
+                className={`group block pl-4 -ml-px py-1 text-sm transition-colors border-l-2 ${
+                  active === i.id
+                    ? "text-foreground border-foreground"
+                    : "text-muted border-transparent hover:text-foreground"
+                }`}
+              >
+                <span className="font-mono text-[11px] tracking-wider mr-2 opacity-60">
+                  {i.index}
+                </span>
+                {i.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
   );
 }
