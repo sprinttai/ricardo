@@ -72,9 +72,15 @@ export function HeroSection() {
             <motion.p
               variants={fadeUp}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="text-xs font-mono tracking-[0.22em] uppercase text-muted mb-6"
+              className="text-[10px] sm:text-xs font-mono tracking-[0.18em] sm:tracking-[0.22em] uppercase text-muted mb-6"
             >
-              Ricardo Ramirez · Product Builder · Est. 2014
+              <span className="whitespace-nowrap">Ricardo Ramirez</span>
+              <span className="mx-1.5 sm:mx-2 text-hairline">·</span>
+              <span className="whitespace-nowrap">Product Builder</span>
+              <span className="hidden sm:inline">
+                <span className="mx-2 text-hairline">·</span>
+                <span className="whitespace-nowrap">Est. 2014</span>
+              </span>
             </motion.p>
 
             <motion.h1
