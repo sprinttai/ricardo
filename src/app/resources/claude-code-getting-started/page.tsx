@@ -12,7 +12,7 @@ export default function ClaudeCodeGettingStarted() {
       tag="Claude Code"
       title="Your First Project in Claude Code"
       subtitle="Zero to shipping in one session"
-      intro="Claude Code is not a chatbot with a code plugin. It is an agent that operates directly in your codebase — reading files, running commands, editing code, and reasoning about architecture. The first time you use it properly, it feels like working with a senior engineer who never gets tired and never takes shortcuts without telling you. This guide gets you there."
+      intro="Claude Code is not a chatbot with a code plugin. It is an agent that operates directly in your codebase: reading files, running commands, editing code, and reasoning about architecture. The first time you use it properly, it feels like working with a senior engineer who never gets tired and never takes shortcuts without telling you. This guide gets you there."
       sections={[
         {
           heading: "What you need",
@@ -39,7 +39,7 @@ export default function ClaudeCodeGettingStarted() {
           content: (
             <>
               <p>Open Claude Code in your project directory. The most important thing to understand: Claude Code reads your project context automatically. It knows what files exist, what stack you are using, and what conventions are in place.</p>
-              <p>Start with context-setting, not task-giving. Before you ask it to build anything, tell it what you are trying to do and any constraints that matter. A CLAUDE.md file in your project root is the best way to do this — Claude reads it at the start of every session.</p>
+              <p>Start with context-setting, not task-giving. Before you ask it to build anything, tell it what you are trying to do and any constraints that matter. A CLAUDE.md file in your project root is the best way to do this, as Claude reads it at the start of every session.</p>
               <p>Your first CLAUDE.md should cover: what the project is, the tech stack, code style preferences, and any decisions already made. Claude Code will honor these throughout the session.</p>
               <div className="p-4 bg-surface border border-border rounded-lg mt-4">
                 <p className="text-xs text-muted tracking-widest uppercase mb-3">Example first message</p>
@@ -58,7 +58,7 @@ export default function ClaudeCodeGettingStarted() {
               <p>Claude Code is a collaborator. It maintains context across your entire session. Ask it to build something, review what it built, push back on what you do not like, ask it to explain decisions you do not understand. The back-and-forth is where the value is.</p>
               <div className="space-y-3 mt-2">
                 {[
-                  "Read files before editing them — Claude does this automatically, but you can ask it to confirm its understanding first",
+                  "Read files before editing them. Claude does this automatically, but you can ask it to confirm its understanding first",
                   "Ask it to explain its architectural decisions before accepting them",
                   "If output is not what you expected, describe specifically what is wrong rather than starting over",
                   "Use ! prefix to run shell commands directly in the session (e.g., ! npm run dev)",
@@ -77,7 +77,7 @@ export default function ClaudeCodeGettingStarted() {
           heading: "What to expect",
           content: (
             <>
-              <p>First sessions are often disorienting. Claude Code moves fast and makes decisions without always asking for approval. That is by design — it is trying to be useful, not cautious. You will develop a feel for when to let it run and when to ask it to pause and explain.</p>
+              <p>First sessions are often disorienting. Claude Code moves fast and makes decisions without always asking for approval. That is by design. It is trying to be useful, not cautious. You will develop a feel for when to let it run and when to ask it to pause and explain.</p>
               <p>Expect to course-correct. The agent will occasionally make assumptions you disagree with. This is normal. Correct it clearly and specifically. It will adjust.</p>
               <p>By the end of a focused 2-hour session, most people have shipped something real. That pace is the point. If you are moving slower than that, the bottleneck is usually prompt clarity or scope management, not the tool.</p>
             </>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NavBar } from "@/components/NavBar";
+import { Footer } from "@/components/Footer";
 import { resources } from "@/lib/resources";
 
 export const metadata: Metadata = {
-  title: "Resources | Ricardo Ramirez",
+  title: "Writing | Ricardo Ramirez",
   description:
     "Guides, frameworks, and playbooks from Ricardo Ramirez on AI, product operations, and the emerging Product Builder role.",
 };
@@ -14,107 +16,151 @@ const rest = resources.filter((r) => !r.featured);
 export default function ResourcesPage() {
   return (
     <main className="min-h-screen bg-background">
-      <div className="px-8 max-w-5xl mx-auto">
-        <div className="py-8">
-          <Link href="/" className="text-sm text-muted hover:text-foreground transition-colors inline-flex items-center gap-2">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 12H5M12 5l-7 7 7 7" />
-            </svg>
-            Back Home
-          </Link>
-        </div>
-
-        <section className="pt-8 pb-24 border-b border-border">
-          <p className="text-xs text-muted tracking-widest uppercase mb-6">Resources</p>
-          <h1 className="text-6xl md:text-8xl font-semibold tracking-tight text-foreground leading-none mb-8">
-            Built to<br />share.
-          </h1>
-          <p className="text-xl text-muted max-w-2xl leading-relaxed">
-            These are the frameworks, guides, and playbooks I use in my own work. I am sharing them because the best way to raise the bar is to give people better tools.
+      <NavBar />
+      <div className="px-6 md:px-8 pt-28 max-w-6xl mx-auto">
+        {/* Header */}
+        <section className="pt-6 pb-20 md:pb-24 border-b border-border">
+          <p className="text-[11px] font-mono tracking-[0.24em] uppercase text-muted mb-6">
+            Writing · Guides · Playbooks
           </p>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-end">
+            <h1 className="md:col-span-8 display-serif text-6xl md:text-[7.5rem] leading-[0.88] text-foreground">
+              Built to
+              <br />
+              <span className="italic text-muted">share.</span>
+            </h1>
+            <p className="md:col-span-4 text-base md:text-lg text-muted leading-relaxed">
+              These are the frameworks, guides, and playbooks I use in my own
+              work. The best way to raise the bar is to give people better
+              tools.
+            </p>
+          </div>
         </section>
 
-        {/* Featured guide */}
+        {/* Featured */}
         {featured && (
-          <section className="py-16 border-b border-border">
-            <p className="text-xs text-muted tracking-widest uppercase mb-8">Featured</p>
-            <Link href={`/resources/${featured.slug}`} className="group block">
-              <div className="p-10 bg-foreground rounded-xl hover:bg-accent transition-colors">
-                <span className="text-xs tracking-widest uppercase text-background/60 border border-background/20 rounded-md px-3 py-1 mb-6 inline-block">
-                  {featured.tag}
-                </span>
-                <h2 className="text-4xl font-semibold tracking-tight text-background leading-tight mb-3 mt-4">
-                  {featured.title}
-                </h2>
-                <p className="text-background/70 mb-6">{featured.subtitle}</p>
-                <p className="text-background/60 max-w-xl leading-relaxed text-sm">{featured.description}</p>
-                <p className="mt-8 text-sm text-background/60 group-hover:text-background/90 transition-colors inline-flex items-center gap-2">
-                  Read the guide
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </p>
+          <section className="py-16 md:py-20 border-b border-border">
+            <p className="text-[11px] font-mono tracking-[0.24em] uppercase text-muted mb-8">
+              Featured
+            </p>
+            <Link
+              href={`/resources/${featured.slug}`}
+              className="group block"
+            >
+              <div className="p-8 md:p-12 bg-foreground text-background rounded-2xl hover:bg-accent transition-colors relative overflow-hidden">
+                <div
+                  aria-hidden
+                  className="absolute inset-0 pointer-events-none opacity-[0.06]"
+                  style={{
+                    backgroundImage:
+                      "radial-gradient(circle, #FAFAFA 1px, transparent 1px)",
+                    backgroundSize: "24px 24px",
+                  }}
+                />
+                <div className="relative">
+                  <div className="flex items-center gap-3 mb-8">
+                    <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/60 border border-background/20 rounded-md px-2.5 py-1">
+                      {featured.tag}
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-4xl md:text-6xl leading-[0.95] tracking-tight">
+                    {featured.title}.
+                  </h2>
+                  <p className="mt-6 text-lg text-background/75 max-w-xl">
+                    {featured.subtitle}
+                  </p>
+                  <p className="mt-3 text-sm text-background/60 max-w-xl leading-relaxed">
+                    {featured.description}
+                  </p>
+                  <p className="mt-10 text-sm text-background/70 group-hover:text-background transition-colors inline-flex items-center gap-2">
+                    Read the guide
+                    <span
+                      aria-hidden
+                      className="transition-transform group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </p>
+                </div>
               </div>
             </Link>
           </section>
         )}
 
-        {/* Rest of guides */}
-        <section className="py-16 border-b border-border">
-          <p className="text-xs text-muted tracking-widest uppercase mb-8">All Guides</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {rest.map((r) => (
-              <Link key={r.slug} href={`/resources/${r.slug}`} className="group block p-8 bg-surface rounded-xl border border-border hover:border-foreground/20 transition-colors">
-                <span className="text-xs tracking-widest uppercase text-muted border border-border rounded-md px-2 py-0.5 mb-6 inline-block">
-                  {r.tag}
-                </span>
-                <h3 className="text-lg font-semibold tracking-tight text-foreground mb-2 mt-3">{r.title}</h3>
-                <p className="text-sm text-muted mb-4">{r.subtitle}</p>
-                <p className="text-xs text-muted leading-relaxed">{r.description}</p>
-                <p className="mt-6 text-xs text-muted group-hover:text-foreground transition-colors inline-flex items-center gap-1">
-                  Read
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </p>
-              </Link>
+        {/* All Guides */}
+        <section className="py-16 md:py-20 border-b border-border">
+          <p className="text-[11px] font-mono tracking-[0.24em] uppercase text-muted mb-8">
+            All Guides · {rest.length}
+          </p>
+          <ul className="border-t border-border">
+            {rest.map((r, i) => (
+              <li key={r.slug} className="border-b border-border">
+                <Link
+                  href={`/resources/${r.slug}`}
+                  className="group grid grid-cols-12 items-center gap-4 md:gap-8 py-6 md:py-7 hover:bg-surface/60 -mx-4 px-4 md:-mx-6 md:px-6 rounded-lg transition-colors"
+                >
+                  <span className="col-span-2 md:col-span-1 text-[11px] font-mono text-muted tracking-widest">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="col-span-10 md:col-span-3 text-[10px] md:text-[11px] font-mono tracking-[0.2em] uppercase text-muted">
+                    {r.tag}
+                  </span>
+                  <span className="col-span-12 md:col-span-6">
+                    <p className="font-serif text-2xl md:text-3xl text-foreground leading-tight group-hover:text-accent transition-colors">
+                      {r.title}
+                    </p>
+                    <p className="text-sm text-muted mt-1 md:mt-2">
+                      {r.subtitle}
+                    </p>
+                  </span>
+                  <span className="col-span-12 md:col-span-2 flex md:justify-end items-center gap-1.5 text-xs text-muted group-hover:text-foreground transition-colors">
+                    Read
+                    <span
+                      aria-hidden
+                      className="transition-transform group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         {/* Sprintt CTA */}
-        <section className="py-24">
-          <div className="p-10 bg-surface rounded-xl border border-border">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
-              <div className="space-y-3">
-                <img src="/brand/logos/png/Black logo - no background.png" alt="Sprintt" className="h-5 w-auto mb-2" />
-                <p className="text-foreground font-medium">Want expert help, not just a guide?</p>
-                <p className="text-sm text-muted max-w-md">
-                  Sprintt is my AI consulting firm. We help product teams implement AI strategy, build operating models, and move faster. If a guide gives you questions, we have answers.
+        <section className="py-20 md:py-24">
+          <div className="p-8 md:p-12 bg-surface rounded-2xl border border-border">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+              <div className="space-y-3 max-w-lg">
+                <img
+                  src="/brand/logos/svg/Black logo - no background.svg"
+                  alt="Sprintt"
+                  className="h-6 w-auto mb-2"
+                />
+                <h3 className="font-serif text-3xl md:text-4xl text-foreground leading-tight">
+                  Want expert help, not just a guide?
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">
+                  Sprintt is my AI consulting firm. If a guide gives you
+                  questions, we have answers.
                 </p>
               </div>
               <a
                 href="https://sprintt.ai"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-3 px-6 py-3 bg-foreground text-background text-sm font-medium rounded-lg hover:bg-accent transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background text-sm rounded-lg hover:bg-accent transition-colors"
               >
                 Visit Sprintt
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
+                <span aria-hidden>↗</span>
               </a>
             </div>
           </div>
         </section>
       </div>
 
-      <footer className="px-8 py-8 border-t border-border">
-        <div className="max-w-5xl mx-auto flex items-center justify-between text-xs text-muted">
-          <span>© {new Date().getFullYear()} Ricardo Ramirez</span>
-          <Link href="/" className="hover:text-foreground transition-colors">Back to Home</Link>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

@@ -41,7 +41,7 @@ export default function ClaudePluginsGuide() {
                 <p className="pl-8">pre-commit/</p>
                 <p className="pl-12">HOOK.md</p>
               </div>
-              <p className="mt-4">The key rule: skills, agents, and hooks live at the root of the plugin directory. Claude Code uses auto-discovery — it scans these directories and registers everything it finds. You do not need to declare them in plugin.json.</p>
+              <p className="mt-4">The key rule: skills, agents, and hooks live at the root of the plugin directory. Claude Code uses auto-discovery. It scans these directories and registers everything it finds. You do not need to declare them in plugin.json.</p>
             </>
           ),
         },
@@ -89,7 +89,7 @@ export default function ClaudePluginsGuide() {
             <>
               <div className="space-y-4">
                 {[
-                  { issue: "Skills not loading", fix: "Check that SKILL.md has user-invocable: true in its frontmatter and that skills live at the plugin root, not in a nested subdirectory. The /reload-plugins count showing 0 is a display bug in some versions — test by actually invoking a skill." },
+                  { issue: "Skills not loading", fix: "Check that SKILL.md has user-invocable: true in its frontmatter and that skills live at the plugin root, not in a nested subdirectory. The /reload-plugins count showing 0 is a display bug in some versions. Test by actually invoking a skill." },
                   { issue: "Stale cache", fix: "Changes to the marketplace clone are not picked up until the cache is cleared. Remove the plugin cache directory and reinstall." },
                   { issue: "Agents not referenced", fix: "Agent names are prefixed with the plugin name. An agent named reviewer in my-plugin is referenced as @my-plugin:reviewer." },
                 ].map((item) => (

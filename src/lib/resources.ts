@@ -40,7 +40,7 @@ export const resources = [
     title: "Claude Code: The Full Picture",
     subtitle: "Everything worth knowing",
     description:
-      "A complete breakdown of Claude Code — what it is, how it thinks, and how to get the most out of every session.",
+      "A complete breakdown of Claude Code: what it is, how it thinks, and how to get the most out of every session.",
     tag: "Claude Code",
     featured: false,
   },

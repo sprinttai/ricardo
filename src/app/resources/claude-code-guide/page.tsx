@@ -3,7 +3,7 @@ import { ResourceLayout } from "@/components/ResourceLayout";
 
 export const metadata: Metadata = {
   title: "Claude Code: The Full Picture | Ricardo Ramirez",
-  description: "A complete breakdown of Claude Code — what it is, how it thinks, and how to get the most out of every session.",
+  description: "A complete breakdown of Claude Code: what it is, how it thinks, and how to get the most out of every session.",
 };
 
 export default function ClaudeCodeGuide() {
@@ -20,7 +20,7 @@ export default function ClaudeCodeGuide() {
             <>
               <p>Most AI coding tools work on snippets. You highlight code, ask a question, get a suggestion. Claude Code works on context. When you open a session, it reads your project structure, understands the relationships between files, and reasons about changes in terms of the whole codebase, not just the piece in front of it.</p>
               <p>This matters because most bugs and bad decisions in software are not local problems. They are systemic ones. A tool that only sees the function you selected cannot catch the architectural mistake three layers up. Claude Code can.</p>
-              <p>Underneath it is a large language model running as an agent — meaning it can take sequences of actions, observe results, and adjust. It does not just generate code. It reads a file, understands it, edits it, runs tests, observes failures, and tries again.</p>
+              <p>Underneath it is a large language model running as an agent, meaning it can take sequences of actions, observe results, and adjust. It does not just generate code. It reads a file, understands it, edits it, runs tests, observes failures, and tries again.</p>
             </>
           ),
         },
@@ -31,8 +31,8 @@ export default function ClaudeCodeGuide() {
               <div className="space-y-4">
                 {[
                   { title: "File system access", desc: "Claude Code reads and writes files directly. It does not need you to paste code in. Point it at a directory and it navigates it." },
-                  { title: "Command execution", desc: "It can run shell commands, install packages, start dev servers, and run tests — and interpret the output to inform its next action." },
-                  { title: "Multi-file reasoning", desc: "Changes that span multiple files are handled coherently. Refactoring a component, updating its tests, and adjusting imports across the project — in one go." },
+                  { title: "Command execution", desc: "It can run shell commands, install packages, start dev servers, and run tests, then interpret the output to inform its next action." },
+                  { title: "Multi-file reasoning", desc: "Changes that span multiple files are handled coherently. Refactoring a component, updating its tests, and adjusting imports across the project, all in one go." },
                   { title: "CLAUDE.md awareness", desc: "It reads a CLAUDE.md file in your project root at the start of every session. This is how you give it persistent context about your stack, conventions, and preferences." },
                   { title: "Memory system", desc: "Across sessions, Claude Code can maintain memory about the project, your preferences, and feedback you have given. This compounds over time." },
                   { title: "Plugin and skill system", desc: "You can extend Claude Code with custom plugins and skills that add reusable workflows, agents, and slash commands." },
@@ -74,7 +74,7 @@ export default function ClaudeCodeGuide() {
               <div className="space-y-4">
                 {[
                   { title: "Invest in CLAUDE.md", desc: "Every constraint, convention, and preference you put in CLAUDE.md saves you from explaining it every session. Treat it like onboarding documentation for a new team member." },
-                  { title: "Give feedback explicitly", desc: "Claude Code learns from correction within a session. \"Do not do X\" followed by the right approach teaches it for the rest of the conversation — and can be saved to memory for future sessions." },
+                  { title: "Give feedback explicitly", desc: "Claude Code learns from correction within a session. \"Do not do X\" followed by the right approach teaches it for the rest of the conversation, and can be saved to memory for future sessions." },
                   { title: "Use agents for parallel work", desc: "Claude Code can spawn subagents to handle independent tasks in parallel. Research, build, and test simultaneously rather than sequentially." },
                   { title: "Scope tightly", desc: "Broad requests produce broad output. The more specific your task, the higher quality the result. Break large tasks into focused steps." },
                   { title: "Review before you approve", desc: "The tool is fast. Do not let speed become a reason to skip review. Understand what changed and why before moving on." },

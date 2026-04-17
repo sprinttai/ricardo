@@ -19,7 +19,7 @@ export default function DataGovernanceGuide() {
           content: (
             <>
               <p>Before AI, bad data caused bad reports. Someone would notice the dashboard was wrong and you would fix the underlying data. Painful, but contained.</p>
-              <p>With AI in the loop, bad data causes bad decisions that look like good decisions. The model synthesizes your messy data into a clean, authoritative-looking answer. Nobody questions it because it sounds right. You ship based on it. You find out it was wrong later — sometimes much later.</p>
+              <p>With AI in the loop, bad data causes bad decisions that look like good decisions. The model synthesizes your messy data into a clean, authoritative-looking answer. Nobody questions it because it sounds right. You ship based on it. You find out it was wrong later, sometimes much later.</p>
               <p>Data governance is not a compliance exercise. It is the foundation your AI-assisted decision-making is built on. If that foundation is shaky, everything on top of it is a risk.</p>
             </>
           ),

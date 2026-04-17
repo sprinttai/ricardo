@@ -18,7 +18,7 @@ export default function PromptGuide() {
           heading: "The core principle",
           content: (
             <>
-              <p>AI output quality is almost entirely determined by input quality. Bad prompts produce bad output. The model is not failing you — you are failing the model.</p>
+              <p>AI output quality is almost entirely determined by input quality. Bad prompts produce bad output. The model is not failing you, you are failing the model.</p>
               <p>The most important shift is moving from questions to briefs. A question asks for an answer. A brief provides context, constraints, and a clear definition of what good looks like. The difference in output quality is not incremental. It is transformational.</p>
             </>
           ),
@@ -83,9 +83,9 @@ export default function PromptGuide() {
               <div className="space-y-4">
                 {[
                   { mistake: "Being vague", fix: "\"Make this better\" tells the model nothing. Tell it what better means: more concise, more persuasive, better suited for a non-technical audience." },
-                  { mistake: "One-shot thinking", fix: "Treat AI like a conversation, not a vending machine. If the first output misses, refine it. \"That is close but too formal — rewrite the second paragraph to sound more direct.\"" },
+                  { mistake: "One-shot thinking", fix: "Treat AI like a conversation, not a vending machine. If the first output misses, refine it. \"That is close but too formal. Rewrite the second paragraph to sound more direct.\"" },
                   { mistake: "Accepting the first draft", fix: "AI first drafts are starting points. The model will hedge, over-qualify, and pad. Edit it down. Push it to be sharper." },
-                  { mistake: "No constraints", fix: "Unconstrained prompts produce generic output. Word limits, tone requirements, and format specifications are not restrictions — they are instructions." },
+                  { mistake: "No constraints", fix: "Unconstrained prompts produce generic output. Word limits, tone requirements, and format specifications are not restrictions, they are instructions." },
                 ].map((item, i) => (
                   <div key={i} className="pl-4 border-l border-border">
                     <p className="text-sm font-medium text-foreground mb-1">{item.mistake}</p>

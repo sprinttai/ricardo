@@ -90,7 +90,7 @@ Final step instructions.`}</pre>
                   { name: "push", desc: "Stage, commit with conventional commit format, run quality checks, and push to the current branch. Ensures nothing gets committed with secrets, debug logs, or unreviewed changes." },
                   { name: "pr", desc: "Generate a pull request with a structured description based on the diff. Summarizes what changed, why, and what to test." },
                   { name: "component", desc: "Scaffold a new UI component following the project's conventions. Includes the component file, a test file, and an export update." },
-                  { name: "review", desc: "Review staged changes for common issues before commit — security vulnerabilities, missing error handling, console.logs, and code style." },
+                  { name: "review", desc: "Review staged changes for common issues before commit: security vulnerabilities, missing error handling, console.logs, and code style." },
                 ].map((item) => (
                   <div key={item.name} className="flex gap-4">
                     <span className="text-xs font-mono font-medium text-foreground w-24 shrink-0 mt-0.5">{item.name}</span>

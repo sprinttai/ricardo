@@ -11,10 +11,16 @@ const config: Config = {
         foreground: "#09090B",
         muted: "#71717A",
         border: "#E4E4E7",
+        hairline: "#D4D4D8",
       },
       fontFamily: {
         sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-geist-mono)", "monospace"],
+        serif: [
+          "var(--font-instrument-serif)",
+          "Times New Roman",
+          "serif",
+        ],
       },
     },
   },
