@@ -1,93 +1,292 @@
 import type { Metadata } from "next";
-import { ResourceLayout } from "@/components/ResourceLayout";
+import { GuideLayout } from "@/components/GuideLayout";
+import {
+  GuideComparison,
+  GuideList,
+  GuidePullQuote,
+  GuideCallout,
+} from "@/components/GuideBlocks";
+import { getResource } from "@/lib/resources";
+
+const resource = getResource("product-builder")!;
 
 export const metadata: Metadata = {
-  title: "The Product Builder | Ricardo Ramirez",
-  description: "AI has created a new kind of operator. Here is what the Product Builder role looks like, what it demands, and why it matters.",
+  title: `${resource.title} | Ricardo Ramirez`,
+  description: resource.description,
+  openGraph: {
+    title: resource.title,
+    description: resource.description,
+    type: "article",
+    authors: ["Ricardo Ramirez"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: resource.title,
+    description: resource.description,
+  },
 };
 
 export default function ProductBuilderGuide() {
   return (
-    <ResourceLayout
-      tag="Role Guide"
-      title="The Product Builder"
-      subtitle="A new role for a new era"
-      intro="The title Product Manager was invented for a different world. One where building required large teams, long cycles, and strict separation of responsibilities. AI has changed those constraints fundamentally. What is emerging in its place is something I call the Product Builder, and I think it is the most important role in tech right now."
+    <GuideLayout
+      resource={resource}
+      featured
+      lead="The PM title was invented for a world where shipping a product required many specialists, and a role whose job was to keep them all pointed in one direction. That world is gone. AI collapsed the specialist dependency in a single year. What is taking the role's place I call the Product Builder, and it is the most important role in software for the next decade."
       sections={[
         {
-          heading: "What changed",
+          id: "why",
+          index: "01",
+          eyebrow: "The shift",
+          heading: "Why this role exists.",
           content: (
             <>
-              <p>For decades, the PM role was defined by influence without authority. You could not write the code. You could not design the interface. You orchestrated people who could, and your leverage was your ability to align them around a shared direction.</p>
-              <p>AI has collapsed that dependency. A skilled operator can now write production code, generate design variations, synthesize customer research, draft communications, and ship features, all in a single session. The constraint is no longer access to specialized labor. It is judgment: knowing what to build, why it matters, and how to evaluate whether it worked.</p>
-              <p>That shift creates a new kind of operator. Not a PM who dabbles in AI tools, but someone who builds with AI as a primary capability. That is the Product Builder.</p>
+              <p>
+                For twenty years, the PM role was defined by <em>influence without authority</em>. You could not write the code. You could not design the interface. You could not run the research panel. Your leverage was the ability to align people who could, and ship what emerged from that alignment.
+              </p>
+              <p>
+                That role existed because building was the constraint. Code took long. Design took longer. Research needed a team. Every new idea was expensive to test. Coordination was the only way to bend the cost curve, and coordination is a full-time job.
+              </p>
+              <p>
+                AI did not make coordination obsolete. It made the constraint move. A skilled operator can now write production code, generate design variations, synthesize customer interviews, draft launch copy, and instrument telemetry, often in a single session. The expensive part is no longer the doing. It is <em>knowing what is worth doing</em>.
+              </p>
+              <GuidePullQuote attribution="RDR, after a year of watching the role change">
+                The constraint used to be labor. Now it is judgment. The best operators learn to hold both.
+              </GuidePullQuote>
             </>
           ),
         },
         {
-          heading: "Core responsibilities",
+          id: "responsibilities",
+          index: "02",
+          eyebrow: "The work",
+          heading: "What a Product Builder actually owns.",
           content: (
             <>
-              <p>The Product Builder role combines what used to require a team:</p>
-              <div className="space-y-4 mt-2">
-                {[
-                  { title: "Discovery and validation", desc: "Running customer interviews, synthesizing feedback, identifying patterns, and turning signal into prioritized opportunity, without a dedicated research team." },
-                  { title: "Strategy and roadmap", desc: "Owning the product vision, making tradeoffs explicitly, and communicating the roadmap in a way that aligns stakeholders and gives engineers clarity." },
-                  { title: "Execution and delivery", desc: "Writing specs, reviewing code, shipping features, and being accountable for what actually goes out the door, not just what gets approved in planning." },
-                  { title: "Data and measurement", desc: "Instrumenting the product, defining success metrics, pulling analysis, and making post-launch decisions based on evidence rather than feel." },
-                  { title: "AI integration", desc: "Identifying where AI creates leverage in the product itself and in the team's workflow. Knowing which tools to reach for, how to evaluate output quality, and where to keep humans in the loop." },
-                ].map((item) => (
-                  <div key={item.title} className="pl-4 border-l border-border">
-                    <p className="text-sm font-medium text-foreground mb-1">{item.title}</p>
-                    <p className="text-sm text-muted">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+              <p>
+                This is not a PM with a Cursor tab open. It is a redefined scope of ownership. A Product Builder holds all six of the following at once. A few, many PMs do today. The rest is where the role diverges.
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "Discovery, end to end",
+                    desc: "Run the customer calls. Synthesize the transcripts. Identify the patterns. No research team required to turn signal into a prioritized opportunity map.",
+                  },
+                  {
+                    term: "Strategy and sequencing",
+                    desc: "Hold the product vision, make tradeoffs explicitly, write the roadmap in a way that aligns the team and gives engineering room to actually engineer.",
+                  },
+                  {
+                    term: "Execution and shipping",
+                    desc: "Ship the first cut yourself. Spec, prototype, review code, argue for quality. Be accountable for the thing that goes out the door, not the thing approved in planning.",
+                  },
+                  {
+                    term: "Data and measurement",
+                    desc: "Instrument the feature. Define success before launch. Pull the query when the numbers look wrong. Work in SQL and notebooks when it is faster than filing a ticket.",
+                  },
+                  {
+                    term: "AI integration",
+                    desc: "Decide where AI belongs inside the product and inside the team's workflow. Evaluate output. Keep humans in the loop where they belong.",
+                  },
+                  {
+                    term: "Accountability for outcomes",
+                    desc: "Outputs are table stakes. Outcomes are the job. If the metric did not move, it did not ship.",
+                  },
+                ]}
+              />
+              <GuideCallout kind="key" title="The signature move">
+                <p>
+                  A PM writes a spec and hands it to a team. A Product Builder writes the spec, then builds the first version themselves with AI as leverage, so by the time engineers engage, the idea has met reality. This is faster, cheaper, and produces better engineering collaboration.
+                </p>
+              </GuideCallout>
             </>
           ),
         },
         {
-          heading: "Skills that matter",
+          id: "comparison",
+          index: "03",
+          eyebrow: "Side by side",
+          heading: "PM versus Product Builder.",
           content: (
             <>
-              <p>The Product Builder does not need to be a 10x engineer. But they need enough technical literacy to build with AI effectively, spot bad output, and earn credibility with the people they work alongside.</p>
-              <div className="space-y-3 mt-2">
-                {[
-                  "Prompt engineering: knowing how to get consistent, high-quality output from AI tools",
-                  "Data literacy: reading dashboards, forming hypotheses, evaluating statistical significance",
-                  "Systems thinking: seeing how pieces connect and anticipating second-order effects",
-                  "Written communication: clear specs, sharp PRDs, concise updates that do not waste people's time",
-                  "Customer empathy: staying close to real users even when AI can simulate the voice of the customer",
-                  "Accountability: owning outcomes, not just activities",
-                ].map((skill, i) => (
-                  <div key={i} className="flex gap-3">
-                    <span className="text-xs text-muted mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                    <p className="text-sm text-muted">{skill}</p>
-                  </div>
-                ))}
-              </div>
+              <p>
+                The titles look similar. The jobs are not. Six dimensions where the role diverges:
+              </p>
+              <GuideComparison
+                left="Traditional PM"
+                right="Product Builder"
+                rows={[
+                  {
+                    label: "Primary leverage",
+                    left: "Alignment and influence",
+                    right: "Output and judgment",
+                  },
+                  {
+                    label: "First artifact",
+                    left: "PRD, handed off",
+                    right: "Working prototype, demoed",
+                  },
+                  {
+                    label: "Relationship to code",
+                    left: "Reviews at a distance",
+                    right: "Reads it, writes it, ships it",
+                  },
+                  {
+                    label: "Research function",
+                    left: "Briefs a team",
+                    right: "Runs the calls directly",
+                  },
+                  {
+                    label: "Risk model",
+                    left: "Plan more, reduce surprise",
+                    right: "Validate faster, cheaper to be wrong",
+                  },
+                  {
+                    label: "Measured by",
+                    left: "Features shipped",
+                    right: "Outcomes moved",
+                  },
+                ]}
+              />
+              <p>
+                The PM role is not going away. It is being refactored. Teams that used to have three PMs and fifteen engineers will have one Product Builder and twelve engineers, shipping faster with less thrash. The operator who can hold the full picture wins.
+              </p>
             </>
           ),
         },
         {
-          heading: "How it differs from PM",
+          id: "skills",
+          index: "04",
+          eyebrow: "The stack",
+          heading: "Skills that matter, skills that do not.",
           content: (
             <>
-              <p>Traditional PM is a coordination role. The Product Builder is an execution role. That is the essential difference.</p>
-              <p>A PM writes a requirements doc and hands it to a team. A Product Builder writes the requirements doc and then builds the first version themselves, using AI as leverage, so that by the time engineers are involved, the idea has been pressure-tested against reality.</p>
-              <p>This does not make engineers unnecessary. It makes the collaboration better. Engineers spend less time interpreting vague requirements and more time solving hard problems. The Builder has skin in the game on the output, not just the plan.</p>
-              <p>The other difference is speed. A Product Builder can move from insight to prototype in hours. That compression changes how you think about risk. You do not need to plan as much when you can validate faster.</p>
+              <p>
+                A Product Builder is not trying to be a 10x engineer. They need enough craft to build with AI, spot bad output, and earn credibility with the people who do this for a living. The real stack is shorter than people think.
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "Prompt literacy",
+                    desc: "Getting consistent, useful output from AI is a trained skill. Role, context, task, format. Iterate, do not one-shot.",
+                  },
+                  {
+                    term: "Code literacy",
+                    desc: "Enough to read a diff, run a local dev server, debug a regression, and recognize when something is being over-engineered.",
+                  },
+                  {
+                    term: "Data literacy",
+                    desc: "Read a dashboard, form a hypothesis, write a SQL query, evaluate statistical significance. If you cannot do this, you cannot defend a decision.",
+                  },
+                  {
+                    term: "Systems thinking",
+                    desc: "See how pieces connect. Anticipate second-order effects. Know the blast radius of a change before someone ships it.",
+                  },
+                  {
+                    term: "Writing, direct and short",
+                    desc: "A sharp PRD is a kindness to your team. Specs, updates, strategy: all written tight. No corporate fluff.",
+                  },
+                  {
+                    term: "Customer empathy",
+                    desc: "Stay close to real people, even when AI can impersonate the voice of the customer. The model is a mirror. The user is the ground truth.",
+                  },
+                ]}
+              />
+              <GuideCallout kind="watch" title="What is not on the list">
+                <p>
+                  Certifications. Stakeholder management frameworks. RICE pedantry. Six-quadrant prioritization worksheets. These matter where coordination is the job. Coordination is no longer the job.
+                </p>
+              </GuideCallout>
             </>
           ),
         },
         {
-          heading: "How to become one",
+          id: "fit",
+          index: "05",
+          eyebrow: "Self-check",
+          heading: "Who it is for. Who it is not.",
           content: (
             <>
-              <p>If you are coming from a PM background, the investment is in building. Pick up Claude Code, Cursor, or a similar AI-native development tool and build something real. It does not have to be impressive. It has to be finished.</p>
-              <p>If you are coming from an engineering background, the investment is in judgment. Practice the upstream work: talking to customers, writing strategy, making tradeoff decisions explicitly, and communicating them clearly.</p>
-              <p>The Product Builder role rewards range. The people who will be most valuable are not the deepest specialists. They are the ones who can hold the full picture and move fluidly between layers of the stack.</p>
-              <p>This is not a comfortable role. It requires you to be accountable for things you did not fully control. That accountability is also why it is worth pursuing.</p>
+              <p>
+                The role is not for everyone, and pretending it is does a disservice to the people it genuinely fits. Two filters I have seen work:
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "You are willing to touch code",
+                    desc: "If writing and reading code is a dealbreaker, this role is not the one. Being junior at it is fine. Refusing to engage with it is not.",
+                  },
+                  {
+                    term: "You will ship something public that might fail",
+                    desc: "Product Builders are accountable for outcomes. That means shipping things that do not work, publicly, and then fixing them. Not every PM wants that, and that is a reasonable preference to know about yourself.",
+                  },
+                ]}
+              />
+              <p className="text-foreground">
+                If both are yes, this role will be the most leverage you have had in your career.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "how",
+          index: "06",
+          eyebrow: "Practical",
+          heading: "How to become one, in 90 days.",
+          content: (
+            <>
+              <p>
+                Not a syllabus. A set of weekly moves that compound. Pick one per week until they are all live.
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "Weeks 1–2. Set up your agentic stack",
+                    desc: "Install an AI-native dev environment. Write your first CLAUDE.md. Ship a hobby project end to end. The goal is fluency, not polish.",
+                  },
+                  {
+                    term: "Weeks 3–4. Prototype one real thing",
+                    desc: "Pick a feature you have been briefing engineers on. Build a working first version yourself. Demo it. Let the reaction inform the spec.",
+                  },
+                  {
+                    term: "Weeks 5–6. Own one metric",
+                    desc: "Choose a number tied to business outcome. Instrument it. Write the SQL yourself. Report on it weekly in your own voice.",
+                  },
+                  {
+                    term: "Weeks 7–8. Run the research",
+                    desc: "Three customer calls, recorded. Synthesize them yourself. Publish the brief. Stop briefing a research team that does not exist.",
+                  },
+                  {
+                    term: "Weeks 9–10. Integrate AI into one workflow",
+                    desc: "Pick the highest-friction weekly task your team does. Replace it with a small skill or agent. Measure the hours saved. Share the pattern.",
+                  },
+                  {
+                    term: "Weeks 11–12. Publish the playbook",
+                    desc: "Write what you learned. Internally, externally, does not matter. Signal attracts the teams that want this role, and the teams you want to work with.",
+                  },
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          id: "hard",
+          index: "07",
+          eyebrow: "The part nobody says out loud",
+          heading: "Accountability is the hard part.",
+          content: (
+            <>
+              <p>
+                The skills are learnable. The tools are cheap. The mindset is the bottleneck, and the mindset is not complicated. It is a willingness to own outcomes you do not fully control.
+              </p>
+              <p>
+                Every Product Builder I trust has shipped things that failed, in public, and stayed to fix them. That is not a personality trait. It is a decision you make before the launch so you do not have to make it during the postmortem.
+              </p>
+              <GuidePullQuote attribution="If you remember one thing">
+                The best Product Builders are not the deepest specialists. They are the ones who can hold the full picture, and the bill when something breaks.
+              </GuidePullQuote>
+              <p>
+                If you are already doing half the list above, quietly, and wondering why your title does not describe the work, this is why. The role you are doing has a name now. Use it.
+              </p>
             </>
           ),
         },

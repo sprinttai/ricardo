@@ -1,90 +1,241 @@
 import type { Metadata } from "next";
-import { ResourceLayout } from "@/components/ResourceLayout";
+import { GuideLayout } from "@/components/GuideLayout";
+import {
+  GuideCallout,
+  GuideList,
+  GuidePullQuote,
+  GuideCodeBlock,
+} from "@/components/GuideBlocks";
+import { getResource } from "@/lib/resources";
+
+const resource = getResource("claude-code-guide")!;
 
 export const metadata: Metadata = {
-  title: "Claude Code: The Full Picture | Ricardo Ramirez",
-  description: "A complete breakdown of Claude Code: what it is, how it thinks, and how to get the most out of every session.",
+  title: `${resource.title} | Ricardo Ramirez`,
+  description: resource.description,
+  openGraph: {
+    title: resource.title,
+    description: resource.description,
+    type: "article",
+    authors: ["Ricardo Ramirez"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: resource.title,
+    description: resource.description,
+  },
 };
 
 export default function ClaudeCodeGuide() {
   return (
-    <ResourceLayout
-      tag="Claude Code"
-      title="Claude Code: The Full Picture"
-      subtitle="Everything worth knowing"
-      intro="Claude Code is Anthropic's agentic coding environment. It runs in your terminal or IDE, has direct access to your file system, and can execute commands, read and edit code, and reason about architecture across an entire codebase. This guide is everything I have learned using it in production."
+    <GuideLayout
+      resource={resource}
+      lead="Most AI coding tools work on snippets. Highlight code, ask a question, get a suggestion. Claude Code works on context. It reads the project, reasons across files, takes actions, observes the results, and adjusts. Not a chat box. An agent. Here is the complete map of how it thinks and how to get real leverage from it."
       sections={[
         {
-          heading: "How it actually works",
+          id: "works",
+          index: "01",
+          eyebrow: "Mental model",
+          heading: "How it actually works.",
           content: (
             <>
-              <p>Most AI coding tools work on snippets. You highlight code, ask a question, get a suggestion. Claude Code works on context. When you open a session, it reads your project structure, understands the relationships between files, and reasons about changes in terms of the whole codebase, not just the piece in front of it.</p>
-              <p>This matters because most bugs and bad decisions in software are not local problems. They are systemic ones. A tool that only sees the function you selected cannot catch the architectural mistake three layers up. Claude Code can.</p>
-              <p>Underneath it is a large language model running as an agent, meaning it can take sequences of actions, observe results, and adjust. It does not just generate code. It reads a file, understands it, edits it, runs tests, observes failures, and tries again.</p>
+              <p>
+                Most AI tools are completion engines wrapped in a chat UI. Claude Code is closer to a pair programmer. When you open a session, it reads your project structure, understands the relationships between files, and reasons about changes in terms of the whole codebase.
+              </p>
+              <p>
+                Underneath, it is a large language model running as an agent, which means it takes sequences of actions, observes results, and adjusts. It does not just generate code. It reads a file, understands it, edits it, runs the tests, reads the failure, and tries again.
+              </p>
+              <GuidePullQuote>
+                Snippet tools see the function. Agent tools see the system. That distinction is where most of the value lives.
+              </GuidePullQuote>
+              <p>
+                This matters because most bugs are not local problems. They are systemic ones. A tool that can only see the selection you highlighted cannot catch the architectural mistake three layers up. Claude Code can.
+              </p>
             </>
           ),
         },
         {
-          heading: "Key capabilities",
+          id: "capabilities",
+          index: "02",
+          eyebrow: "The surface",
+          heading: "Key capabilities.",
           content: (
             <>
-              <div className="space-y-4">
-                {[
-                  { title: "File system access", desc: "Claude Code reads and writes files directly. It does not need you to paste code in. Point it at a directory and it navigates it." },
-                  { title: "Command execution", desc: "It can run shell commands, install packages, start dev servers, and run tests, then interpret the output to inform its next action." },
-                  { title: "Multi-file reasoning", desc: "Changes that span multiple files are handled coherently. Refactoring a component, updating its tests, and adjusting imports across the project, all in one go." },
-                  { title: "CLAUDE.md awareness", desc: "It reads a CLAUDE.md file in your project root at the start of every session. This is how you give it persistent context about your stack, conventions, and preferences." },
-                  { title: "Memory system", desc: "Across sessions, Claude Code can maintain memory about the project, your preferences, and feedback you have given. This compounds over time." },
-                  { title: "Plugin and skill system", desc: "You can extend Claude Code with custom plugins and skills that add reusable workflows, agents, and slash commands." },
-                ].map((item) => (
-                  <div key={item.title} className="pl-4 border-l border-border">
-                    <p className="text-sm font-medium text-foreground mb-1">{item.title}</p>
-                    <p className="text-sm text-muted">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+              <GuideList
+                items={[
+                  {
+                    term: "Direct file system access",
+                    desc: "It reads and writes files. You do not paste code in. Point it at a directory and it navigates.",
+                  },
+                  {
+                    term: "Command execution",
+                    desc: "Runs shell commands, installs packages, starts dev servers, and interprets output to inform its next action.",
+                  },
+                  {
+                    term: "Multi-file coherent edits",
+                    desc: "Refactor a component, update its tests, adjust every import. One change, propagated correctly across the project.",
+                  },
+                  {
+                    term: "CLAUDE.md awareness",
+                    desc: "Reads CLAUDE.md at session start. That is how you give it persistent context about your stack, conventions, and rules.",
+                  },
+                  {
+                    term: "Memory across sessions",
+                    desc: "Remembers preferences, feedback, project details. What you teach it once compounds. Over a month, the difference is significant.",
+                  },
+                  {
+                    term: "Plugins and skills",
+                    desc: "Extend Claude Code with custom plugins, reusable skills, and agents that encode your team's specific workflows.",
+                  },
+                ]}
+              />
             </>
           ),
         },
         {
-          heading: "Permission model",
+          id: "permissions",
+          index: "03",
+          eyebrow: "Autonomy dial",
+          heading: "The permission model.",
           content: (
             <>
-              <p>Claude Code asks for permission before taking actions it cannot reverse. Editing files, running commands, and making network requests all have approval flows you can configure.</p>
-              <p>You can run in different permission modes depending on how much autonomy you want to grant:</p>
-              <div className="space-y-3 mt-2">
-                {[
-                  { mode: "Default", desc: "Approves read operations automatically, asks for confirmation on writes and shell commands." },
-                  { mode: "Auto-approve", desc: "Runs without prompting. Fast, but means you need to review output carefully after the fact." },
-                  { mode: "Restricted", desc: "Asks for approval on everything. Slower but gives you full visibility into every action taken." },
-                ].map((item) => (
-                  <div key={item.mode} className="flex gap-4">
-                    <span className="text-xs font-medium text-foreground w-24 shrink-0 mt-0.5">{item.mode}</span>
-                    <p className="text-sm text-muted">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+              <p>
+                Claude Code asks for permission before actions it cannot reverse. File edits, shell commands, network requests, and destructive git operations all go through approval flows. You tune the dial per task.
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "Default mode",
+                    desc: "Read operations auto-approved. Writes and shell commands ask for confirmation. Safe for exploration and most day-to-day work.",
+                  },
+                  {
+                    term: "Accept-edits mode",
+                    desc: "File edits go through without prompting. Shell still asks. Good for focused implementation sessions where you know the shape and want speed.",
+                  },
+                  {
+                    term: "Bypass mode",
+                    desc: "Runs without prompting. Fastest, highest trust required. Reserve for throwaway branches, hobby projects, or environments you can burn.",
+                  },
+                ]}
+              />
+              <GuideCallout kind="watch" title="Rule I never break">
+                <p>
+                  Never let the agent push, force-push, or reset branches on your behalf without explicit confirmation. Local, reversible actions are cheap to approve. Remote, destructive actions earn a review.
+                </p>
+              </GuideCallout>
             </>
           ),
         },
         {
-          heading: "Getting the most out of it",
+          id: "leverage",
+          index: "04",
+          eyebrow: "Getting more, faster",
+          heading: "Getting the most out of it.",
           content: (
             <>
-              <div className="space-y-4">
-                {[
-                  { title: "Invest in CLAUDE.md", desc: "Every constraint, convention, and preference you put in CLAUDE.md saves you from explaining it every session. Treat it like onboarding documentation for a new team member." },
-                  { title: "Give feedback explicitly", desc: "Claude Code learns from correction within a session. \"Do not do X\" followed by the right approach teaches it for the rest of the conversation, and can be saved to memory for future sessions." },
-                  { title: "Use agents for parallel work", desc: "Claude Code can spawn subagents to handle independent tasks in parallel. Research, build, and test simultaneously rather than sequentially." },
-                  { title: "Scope tightly", desc: "Broad requests produce broad output. The more specific your task, the higher quality the result. Break large tasks into focused steps." },
-                  { title: "Review before you approve", desc: "The tool is fast. Do not let speed become a reason to skip review. Understand what changed and why before moving on." },
-                ].map((item) => (
-                  <div key={item.title} className="pl-4 border-l border-border">
-                    <p className="text-sm font-medium text-foreground mb-1">{item.title}</p>
-                    <p className="text-sm text-muted">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+              <GuideList
+                items={[
+                  {
+                    term: "Invest in CLAUDE.md",
+                    desc: "Every constraint, convention, and preference you encode saves you from explaining it every session. Treat it like onboarding docs for a new teammate.",
+                  },
+                  {
+                    term: "Give feedback explicitly",
+                    desc: "\"Do not do X. Do Y instead.\" Teaches it for the rest of the session, and memory can carry it forward. The correction is the investment.",
+                  },
+                  {
+                    term: "Use agents for parallel work",
+                    desc: "Spawn subagents for independent tasks. Research, build, and test in parallel instead of sequentially. Cuts wall-clock time dramatically.",
+                  },
+                  {
+                    term: "Scope tight",
+                    desc: "Broad requests produce broad output. Break large tasks into focused steps. Say what the acceptance criteria are.",
+                  },
+                  {
+                    term: "Review the diff",
+                    desc: "Speed is the trap. Read the change before approving. You are the last line of quality.",
+                  },
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          id: "patterns",
+          index: "05",
+          eyebrow: "Repeatable leverage",
+          heading: "Advanced patterns.",
+          content: (
+            <>
+              <p>
+                Once the basics are fluent, the tool compounds through plugins, skills, and agents. Three shapes of extension worth building early:
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "Skills for procedure",
+                    desc: "Turn repetitive workflows into named commands. /push, /pr, /check. If you do it weekly and it has clear steps, make it a skill.",
+                  },
+                  {
+                    term: "Agents for judgment",
+                    desc: "When the task needs a specialist lens (security review, design critique, architecture check), spawn an agent with a focused system prompt.",
+                  },
+                  {
+                    term: "Hooks for guardrails",
+                    desc: "Pre-commit checks, post-task validators, reminders. Quiet safety nets that keep the agent from shipping embarrassing things.",
+                  },
+                ]}
+              />
+              <GuideCodeBlock
+                label="A good shape for a skill"
+                code={`---
+name: push
+description: Stage, commit conventionally, and push
+user-invocable: true
+---
+
+Steps:
+1. Run git status; if nothing changed, exit.
+2. Run git diff; summarize into a conventional commit.
+3. Confirm the message with the user.
+4. Stage, commit, push. Never use --no-verify.`}
+              />
+            </>
+          ),
+        },
+        {
+          id: "not",
+          index: "06",
+          eyebrow: "The other side",
+          heading: "When not to use it.",
+          content: (
+            <>
+              <p>
+                Claude Code is a great default. It is not the right tool for every situation. Four cases where I reach for something else:
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "Low-level performance work",
+                    desc: "Tight loops, memory layout, custom allocators. The model helps, but the final call belongs to a human who can read the disassembly.",
+                  },
+                  {
+                    term: "Security-critical crypto or auth",
+                    desc: "Use Claude Code to scaffold. Have a human expert review line by line. Do not skip that step to save an afternoon.",
+                  },
+                  {
+                    term: "High-stakes destructive operations",
+                    desc: "Database migrations on production. Mass renames across ten repos. Do the planning with it. Execute with human approval at each step.",
+                  },
+                  {
+                    term: "Tasks you do not understand",
+                    desc: "If you cannot tell whether the output is right, do not ship it. The agent will happily be confidently wrong, and you are the only backstop.",
+                  },
+                ]}
+              />
+              <GuidePullQuote attribution="The boring meta-rule">
+                Fast does not mean right. Read the code. Test the change. Own the outcome.
+              </GuidePullQuote>
             </>
           ),
         },

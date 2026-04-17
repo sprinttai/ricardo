@@ -1,85 +1,236 @@
 import type { Metadata } from "next";
-import { ResourceLayout } from "@/components/ResourceLayout";
+import { GuideLayout } from "@/components/GuideLayout";
+import {
+  GuideCallout,
+  GuideList,
+  GuidePullQuote,
+  GuideCodeBlock,
+} from "@/components/GuideBlocks";
+import { getResource } from "@/lib/resources";
+
+const resource = getResource("claude-code-getting-started")!;
 
 export const metadata: Metadata = {
-  title: "Your First Project in Claude Code | Ricardo Ramirez",
-  description: "A hands-on guide to building your first real project with Claude Code. What to set up, what to expect, and how to move fast.",
+  title: `${resource.title} | Ricardo Ramirez`,
+  description: resource.description,
+  openGraph: {
+    title: resource.title,
+    description: resource.description,
+    type: "article",
+    authors: ["Ricardo Ramirez"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: resource.title,
+    description: resource.description,
+  },
 };
 
 export default function ClaudeCodeGettingStarted() {
   return (
-    <ResourceLayout
-      tag="Claude Code"
-      title="Your First Project in Claude Code"
-      subtitle="Zero to shipping in one session"
-      intro="Claude Code is not a chatbot with a code plugin. It is an agent that operates directly in your codebase: reading files, running commands, editing code, and reasoning about architecture. The first time you use it properly, it feels like working with a senior engineer who never gets tired and never takes shortcuts without telling you. This guide gets you there."
+    <GuideLayout
+      resource={resource}
+      lead="It is not a chat box with a code plugin. It is an agent that operates directly in your codebase, reading files, running commands, editing code, and reasoning about architecture. The first session is either disorienting or transformative. This guide makes it the second."
       sections={[
         {
-          heading: "What you need",
+          id: "need",
+          index: "01",
+          eyebrow: "Before you open it",
+          heading: "What you actually need.",
           content: (
             <>
-              <div className="space-y-3">
-                {[
-                  { title: "An Anthropic account", desc: "Claude Code is available at claude.ai/code or as a CLI. The CLI is more powerful for development work." },
-                  { title: "Node.js installed", desc: "The Claude Code CLI requires Node.js. Run node --version to confirm you have it. If not, install via nodejs.org." },
-                  { title: "A project directory", desc: "Claude Code works in the context of your actual files. Have a real project directory ready, even if it is empty to start." },
-                  { title: "A clear starting point", desc: "You do not need a spec. You need a sentence. \"I want to build a Next.js portfolio site with a contact form.\" That is enough to start." },
-                ].map((item) => (
-                  <div key={item.title} className="pl-4 border-l border-border">
-                    <p className="text-sm font-medium text-foreground mb-1">{item.title}</p>
-                    <p className="text-sm text-muted">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+              <GuideList
+                items={[
+                  {
+                    term: "An Anthropic account",
+                    desc: "Install the CLI. The CLI is more powerful than the web UI for real work. Web UI is fine for exploration.",
+                  },
+                  {
+                    term: "Node.js installed",
+                    desc: "Run node --version to confirm. If empty, grab it from nodejs.org. Nothing about this step is subtle.",
+                  },
+                  {
+                    term: "A real project directory",
+                    desc: "Even if empty. Claude Code thinks in terms of a project, not a chat thread. Give it somewhere to live.",
+                  },
+                  {
+                    term: "One sentence of intent",
+                    desc: "Not a spec. A sentence. \"I want a Next.js portfolio with a contact form.\" That is enough to start. The rest emerges.",
+                  },
+                ]}
+              />
             </>
           ),
         },
         {
-          heading: "Your first session",
+          id: "first",
+          index: "02",
+          eyebrow: "Your opening move",
+          heading: "Context first. Tasks second.",
           content: (
             <>
-              <p>Open Claude Code in your project directory. The most important thing to understand: Claude Code reads your project context automatically. It knows what files exist, what stack you are using, and what conventions are in place.</p>
-              <p>Start with context-setting, not task-giving. Before you ask it to build anything, tell it what you are trying to do and any constraints that matter. A CLAUDE.md file in your project root is the best way to do this, as Claude reads it at the start of every session.</p>
-              <p>Your first CLAUDE.md should cover: what the project is, the tech stack, code style preferences, and any decisions already made. Claude Code will honor these throughout the session.</p>
-              <div className="p-4 bg-surface border border-border rounded-lg mt-4">
-                <p className="text-xs text-muted tracking-widest uppercase mb-3">Example first message</p>
-                <p className="text-sm text-foreground font-mono leading-relaxed">
-                  I want to build a personal portfolio site. Stack is Next.js 15 with TypeScript and Tailwind. I want a hero section, a work section with case study cards, an about section, and a contact form. Start by scaffolding the project structure and the main page layout.
+              <p>
+                The most important thing to understand: Claude Code reads your project context automatically. It knows what files exist, what stack you are on, what conventions you have already set. You do not need to paste code in.
+              </p>
+              <p>
+                Start with context, not requests. Tell it what you are trying to do and the constraints that matter. A CLAUDE.md file in your project root is the single highest-leverage move you can make. It is read at the start of every session, forever.
+              </p>
+              <GuideCodeBlock
+                label="CLAUDE.md · minimal starting point"
+                code={`# Project
+Portfolio site for Jane Doe.
+
+## Stack
+- Next.js 15 (App Router), TypeScript, Tailwind v4
+- Framer Motion for entrance animations only
+- Resend for contact form
+
+## Conventions
+- Named exports, PascalCase components
+- No inline styles. Tailwind only.
+- Keep files under 200 lines.
+- Never use em-dashes in copy.
+
+## Commands
+- npm run dev (localhost:3000)
+- npm run build
+- npm run lint`}
+              />
+              <GuideCallout kind="key" title="The first message move">
+                <p>
+                  Lead with intent, stack, and constraints. Ask Claude Code to read CLAUDE.md and then scaffold the initial shape. You will save yourself hours of correction over the next week.
                 </p>
-              </div>
+              </GuideCallout>
             </>
           ),
         },
         {
-          heading: "How to work with it",
+          id: "work",
+          index: "03",
+          eyebrow: "The working relationship",
+          heading: "How to work with it, not just use it.",
           content: (
             <>
-              <p>The biggest mistake new users make is treating Claude Code like a code generator. You paste in a request, it produces code, you copy it somewhere. That workflow misses the point entirely.</p>
-              <p>Claude Code is a collaborator. It maintains context across your entire session. Ask it to build something, review what it built, push back on what you do not like, ask it to explain decisions you do not understand. The back-and-forth is where the value is.</p>
-              <div className="space-y-3 mt-2">
-                {[
-                  "Read files before editing them. Claude does this automatically, but you can ask it to confirm its understanding first",
-                  "Ask it to explain its architectural decisions before accepting them",
-                  "If output is not what you expected, describe specifically what is wrong rather than starting over",
-                  "Use ! prefix to run shell commands directly in the session (e.g., ! npm run dev)",
-                  "Review diffs before approving edits to files you care about",
-                ].map((tip, i) => (
-                  <div key={i} className="flex gap-3">
-                    <span className="text-xs text-muted mt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                    <p className="text-sm text-muted">{tip}</p>
-                  </div>
-                ))}
-              </div>
+              <p>
+                The most common mistake new users make is treating Claude Code like a code generator. You paste a request, it produces code, you copy the output somewhere. That workflow misses the point entirely.
+              </p>
+              <p>
+                Claude Code is a collaborator. It maintains context across the whole session. Ask it to build something, review what it built, push back on what you do not like, ask it to explain decisions you do not understand. The back-and-forth is where the value is.
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "Read before edit",
+                    desc: "Claude does this automatically. You can still ask it to confirm its understanding first. One sentence of reflection often prevents five minutes of undo.",
+                  },
+                  {
+                    term: "Ask for reasoning before accepting architecture",
+                    desc: "\"Before you implement, tell me why this shape over two alternatives.\" Forces explicit tradeoffs. You catch bad defaults early.",
+                  },
+                  {
+                    term: "Describe what is wrong specifically",
+                    desc: "Not \"this does not work.\" Rather: \"the form submits twice on double-click. The handler is not debounced and does not disable the button on submit.\"",
+                  },
+                  {
+                    term: "Run commands inline",
+                    desc: "Use shell execution to test as you go. npm run dev. npm test. Fast feedback loops beat careful code review for small changes.",
+                  },
+                  {
+                    term: "Review diffs",
+                    desc: "Always. Speed is intoxicating. Do not let speed become a reason to approve changes you did not read.",
+                  },
+                ]}
+              />
             </>
           ),
         },
         {
-          heading: "What to expect",
+          id: "expect",
+          index: "04",
+          eyebrow: "The first week",
+          heading: "What to expect.",
           content: (
             <>
-              <p>First sessions are often disorienting. Claude Code moves fast and makes decisions without always asking for approval. That is by design. It is trying to be useful, not cautious. You will develop a feel for when to let it run and when to ask it to pause and explain.</p>
-              <p>Expect to course-correct. The agent will occasionally make assumptions you disagree with. This is normal. Correct it clearly and specifically. It will adjust.</p>
-              <p>By the end of a focused 2-hour session, most people have shipped something real. That pace is the point. If you are moving slower than that, the bottleneck is usually prompt clarity or scope management, not the tool.</p>
+              <p>
+                First sessions are often disorienting. The tool moves fast and makes decisions without always asking for approval. That is by design. It is trying to be useful, not cautious. You will develop a feel for when to let it run and when to pause and ask for an explanation.
+              </p>
+              <p>
+                Expect to course-correct. The agent will occasionally make assumptions you disagree with. This is normal. Correct it clearly and specifically. It will adjust.
+              </p>
+              <GuidePullQuote>
+                By the end of a focused two-hour session, most people have shipped something real. That pace is the point.
+              </GuidePullQuote>
+              <p>
+                If you are moving slower than that, the bottleneck is usually prompt clarity or scope management, not the tool.
+              </p>
+            </>
+          ),
+        },
+        {
+          id: "pitfalls",
+          index: "05",
+          eyebrow: "Avoidable pain",
+          heading: "Common pitfalls, and the fix.",
+          content: (
+            <>
+              <GuideList
+                items={[
+                  {
+                    term: "Vague first message",
+                    desc: "\"Build me a site\" gets you a generic site. Specify stack, intent, and constraints. Write CLAUDE.md before the first task.",
+                  },
+                  {
+                    term: "Accepting all file edits blind",
+                    desc: "The speed is a trap. Read the diff. You are the PM, engineer, and QA in one. Review is not optional.",
+                  },
+                  {
+                    term: "Letting scope creep in real time",
+                    desc: "Claude will happily implement everything you mention. If you say \"also, while you're there…\" three times, you have a bloated commit. Save those for new sessions.",
+                  },
+                  {
+                    term: "Never using memory",
+                    desc: "Persistent memory exists for a reason. Teach it preferences once, not every session. That is the compounding return.",
+                  },
+                ]}
+              />
+              <GuideCallout kind="watch" title="One rule I never break">
+                <p>
+                  Never let the agent commit or push on your behalf without your explicit ask. Destructive, remote-visible actions earn a review. Always.
+                </p>
+              </GuideCallout>
+            </>
+          ),
+        },
+        {
+          id: "milestone",
+          index: "06",
+          eyebrow: "Where you should land",
+          heading: "The first-week milestone.",
+          content: (
+            <>
+              <p>
+                You are doing this right if, one week in, all of the following are true:
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "You have shipped something real",
+                    desc: "Not a demo. A deployed thing. Even small. Even ugly. Real.",
+                  },
+                  {
+                    term: "Your CLAUDE.md is longer than when you started",
+                    desc: "You have encoded preferences. The next session begins better than the last one ended.",
+                  },
+                  {
+                    term: "You have pushed back at least five times",
+                    desc: "Argued a decision. Rejected a default. That muscle is the one that matters.",
+                  },
+                  {
+                    term: "You have a rhythm",
+                    desc: "You know when to let it run, when to pause, when to review, when to commit. The tool feels like yours.",
+                  },
+                ]}
+              />
             </>
           ),
         },

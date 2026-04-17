@@ -58,9 +58,12 @@ export default function ResourcesPage() {
                   }}
                 />
                 <div className="relative">
-                  <div className="flex items-center gap-3 mb-8">
+                  <div className="flex flex-wrap items-center gap-3 mb-8">
                     <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/60 border border-background/20 rounded-md px-2.5 py-1">
                       {featured.tag}
+                    </span>
+                    <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/50">
+                      {featured.readingTime} min read
                     </span>
                   </div>
                   <h2 className="font-serif text-4xl md:text-6xl leading-[0.95] tracking-tight">
@@ -102,8 +105,12 @@ export default function ResourcesPage() {
                   <span className="col-span-2 md:col-span-1 text-[11px] font-mono text-muted tracking-widest">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="col-span-10 md:col-span-3 text-[10px] md:text-[11px] font-mono tracking-[0.2em] uppercase text-muted">
+                  <span className="col-span-10 md:col-span-3 text-[10px] md:text-[11px] font-mono tracking-[0.2em] uppercase text-muted leading-relaxed">
                     {r.tag}
+                    <br className="hidden md:block" />
+                    <span className="md:block hidden text-muted/80">
+                      {r.readingTime} min
+                    </span>
                   </span>
                   <span className="col-span-12 md:col-span-6">
                     <p className="font-serif text-2xl md:text-3xl text-foreground leading-tight group-hover:text-accent transition-colors">

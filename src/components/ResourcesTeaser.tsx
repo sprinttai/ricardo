@@ -65,12 +65,15 @@ export function ResourcesTeaser() {
                 }}
               />
               <div className="relative flex flex-col h-full">
-                <div className="flex items-center gap-3 mb-8">
+                <div className="flex flex-wrap items-center gap-3 mb-8">
                   <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/60 border border-background/20 rounded-md px-2.5 py-1">
                     Featured
                   </span>
                   <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/50">
                     {featured.tag}
+                  </span>
+                  <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/50">
+                    {featured.readingTime} min read
                   </span>
                 </div>
                 <h3 className="font-serif text-3xl md:text-5xl leading-tight tracking-tight text-background">
@@ -110,7 +113,7 @@ export function ResourcesTeaser() {
                   </span>
                   <div className="flex-1 min-w-0">
                     <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted mb-1.5">
-                      {r.tag}
+                      {r.tag} · {r.readingTime} min
                     </p>
                     <p className="text-sm md:text-base font-medium text-foreground leading-snug group-hover:text-accent transition-colors">
                       {r.title}
