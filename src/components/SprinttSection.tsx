@@ -78,7 +78,7 @@ export function SprinttSection() {
               models that hold, code that ships.
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
-              {["Anthropic", "OpenAI", "Google Vertex", "Snowflake", "Claude Code"].map(
+              {["Anthropic", "OpenAI", "Google Vertex", "Snowflake", "Pinecone"].map(
                 (t) => (
                   <span
                     key={t}

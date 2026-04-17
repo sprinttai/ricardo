@@ -116,10 +116,6 @@ export function Footer() {
               /
             </span>
             <span>Freeport, FL</span>
-            <span className="text-hairline" aria-hidden>
-              /
-            </span>
-            <span>Built with Claude Code</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-500" />

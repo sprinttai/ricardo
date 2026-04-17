@@ -131,7 +131,7 @@ const skillGroups = [
       "Data Governance",
       "RESTful APIs",
       "Google Vertex AI",
-      "Claude Code",
+      "Agentic Coding",
       "SaaS",
       "UX",
     ],
