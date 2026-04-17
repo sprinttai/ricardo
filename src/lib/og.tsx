@@ -28,7 +28,6 @@ export function renderGuideOg({
           padding: "64px 72px",
           background: "#FAFAFA",
           color: "#09090B",
-          fontFamily: "serif",
         }}
       >
         <div
@@ -38,8 +37,7 @@ export function renderGuideOg({
             justifyContent: "space-between",
             fontSize: "18px",
             color: "#71717A",
-            fontFamily: "sans-serif",
-            letterSpacing: "0.22em",
+            letterSpacing: "4px",
             textTransform: "uppercase",
           }}
         >
@@ -47,52 +45,55 @@ export function renderGuideOg({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "12px",
+              gap: "14px",
             }}
           >
-            <span
+            <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                width: "40px",
-                height: "40px",
+                width: "44px",
+                height: "44px",
                 background: "#09090B",
                 color: "#FAFAFA",
-                borderRadius: "6px",
-                fontSize: "15px",
-                fontWeight: 600,
+                borderRadius: "8px",
+                fontSize: "16px",
+                fontWeight: 700,
                 letterSpacing: 0,
               }}
             >
               RR
-            </span>
-            <span>Ricardo Ramirez</span>
+            </div>
+            <div style={{ display: "flex", letterSpacing: "4px" }}>Ricardo Ramirez</div>
           </div>
-          <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
-            <span
+          <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
+            <div
               style={{
-                padding: "6px 14px",
-                border: "1px solid #E4E4E7",
-                borderRadius: "6px",
-                fontSize: "15px",
+                display: "flex",
+                padding: "8px 16px",
+                border: "1px solid #D4D4D8",
+                borderRadius: "8px",
+                fontSize: "16px",
+                letterSpacing: "3px",
               }}
             >
               {tag}
-            </span>
+            </div>
             {featured && (
-              <span
+              <div
                 style={{
-                  padding: "6px 14px",
+                  display: "flex",
+                  padding: "8px 16px",
                   background: "#09090B",
                   color: "#FAFAFA",
-                  borderRadius: "6px",
-                  fontSize: "15px",
-                  letterSpacing: "0.16em",
+                  borderRadius: "8px",
+                  fontSize: "16px",
+                  letterSpacing: "3px",
                 }}
               >
                 Featured
-              </span>
+              </div>
             )}
           </div>
         </div>
@@ -101,19 +102,20 @@ export function renderGuideOg({
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "24px",
+            gap: "20px",
           }}
         >
           <div
             style={{
-              fontSize: title.length > 40 ? "82px" : "108px",
-              lineHeight: 0.95,
-              letterSpacing: "-0.02em",
+              display: "flex",
+              fontSize: title.length > 32 ? "88px" : "116px",
+              lineHeight: 1,
+              letterSpacing: "-3px",
+              fontWeight: 600,
               maxWidth: "1060px",
             }}
           >
-            {title}
-            <span style={{ color: "#71717A" }}>.</span>
+            {title}.
           </div>
         </div>
 
@@ -124,15 +126,16 @@ export function renderGuideOg({
             alignItems: "center",
             fontSize: "18px",
             color: "#71717A",
-            letterSpacing: "0.16em",
+            letterSpacing: "3px",
             textTransform: "uppercase",
-            fontFamily: "sans-serif",
             borderTop: "1px solid #E4E4E7",
             paddingTop: "24px",
           }}
         >
-          <span>ricardobuilds.com</span>
-          <span>{readingTime} min read · Writing by RR</span>
+          <div style={{ display: "flex" }}>ricardobuilds.com</div>
+          <div style={{ display: "flex" }}>
+            {readingTime} min read · Writing by RR
+          </div>
         </div>
       </div>
     ),
