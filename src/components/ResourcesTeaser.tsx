@@ -5,104 +5,144 @@ import Link from "next/link";
 import { resources } from "@/lib/resources";
 
 const featured = resources.find((r) => r.featured)!;
-const others = resources.filter((r) => !r.featured).slice(0, 3);
+const others = resources.filter((r) => !r.featured).slice(0, 4);
 
 export function ResourcesTeaser() {
   return (
-    <section className="px-8 py-32 max-w-5xl mx-auto border-t border-border">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="flex items-end justify-between mb-16"
-      >
-        <div>
-          <p className="text-xs text-muted tracking-widest uppercase mb-4">Resources</p>
-          <h2 className="text-4xl font-semibold tracking-tight text-foreground">
-            Thinking out loud on<br />product, AI, and what comes next.
-          </h2>
-        </div>
-        <Link
-          href="/resources"
-          className="hidden md:inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors shrink-0"
-        >
-          View all
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </Link>
-      </motion.div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Featured */}
+    <section
+      aria-label="Writing and guides"
+      className="px-6 md:px-8 py-28 md:py-36 border-t border-border"
+    >
+      <div className="max-w-6xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 }}
-          className="md:col-span-2"
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
         >
-          <Link href={`/resources/${featured.slug}`} className="group block h-full p-8 bg-foreground rounded-xl hover:bg-accent transition-colors">
-            <span className="text-xs tracking-widest uppercase text-background/60 border border-background/20 rounded-md px-3 py-1 mb-6 inline-block">
-              {featured.tag}
-            </span>
-            <h3 className="text-2xl font-semibold tracking-tight text-background mt-4 mb-3 leading-tight">
-              {featured.title}
-            </h3>
-            <p className="text-sm text-background/60 leading-relaxed mb-8">{featured.description}</p>
-            <p className="text-sm text-background/50 group-hover:text-background/80 transition-colors inline-flex items-center gap-2">
-              Read the guide
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
+          <div>
+            <p className="text-[11px] font-mono tracking-[0.24em] uppercase text-muted mb-4">
+              §06 · Writing
             </p>
+            <h2 className="font-serif italic text-5xl md:text-6xl tracking-tight text-foreground">
+              Thinking out loud.
+            </h2>
+          </div>
+          <Link
+            href="/resources"
+            className="group hidden md:inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors"
+          >
+            All writing
+            <span
+              aria-hidden
+              className="transition-transform group-hover:translate-x-0.5"
+            >
+              →
+            </span>
           </Link>
         </motion.div>
 
-        {/* Others */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
-          className="flex flex-col gap-6"
-        >
-          {others.map((r) => (
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="md:col-span-7"
+          >
             <Link
-              key={r.slug}
-              href={`/resources/${r.slug}`}
-              className="group flex-1 p-6 bg-surface rounded-xl border border-border hover:border-foreground/20 transition-colors flex flex-col justify-between"
+              href={`/resources/${featured.slug}`}
+              className="group block h-full p-8 md:p-10 bg-foreground rounded-xl hover:bg-accent transition-colors relative overflow-hidden"
             >
-              <div>
-                <span className="text-xs tracking-widest uppercase text-muted mb-3 inline-block">{r.tag}</span>
-                <h4 className="text-sm font-semibold text-foreground leading-snug">{r.title}</h4>
+              <div
+                aria-hidden
+                className="absolute inset-0 opacity-[0.06]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(circle, #FAFAFA 1px, transparent 1px)",
+                  backgroundSize: "18px 18px",
+                }}
+              />
+              <div className="relative flex flex-col h-full">
+                <div className="flex flex-wrap items-center gap-3 mb-8">
+                  <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/60 border border-background/20 rounded-md px-2.5 py-1">
+                    Featured
+                  </span>
+                  <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/50">
+                    {featured.tag}
+                  </span>
+                  <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-background/50">
+                    {featured.readingTime} min read
+                  </span>
+                </div>
+                <h3 className="font-serif text-3xl md:text-5xl leading-tight tracking-tight text-background">
+                  {featured.title}.
+                </h3>
+                <p className="mt-4 text-base md:text-lg text-background/70 max-w-lg leading-relaxed">
+                  {featured.description}
+                </p>
+                <p className="mt-10 text-sm text-background/60 group-hover:text-background transition-colors inline-flex items-center gap-2">
+                  Read the guide
+                  <span
+                    aria-hidden
+                    className="transition-transform group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </p>
               </div>
-              <p className="text-xs text-muted group-hover:text-foreground transition-colors inline-flex items-center gap-1 mt-4">
-                Read
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </p>
             </Link>
-          ))}
-        </motion.div>
-      </div>
+          </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: 0.3 }}
-        className="mt-8 md:hidden"
-      >
-        <Link href="/resources" className="text-sm text-muted hover:text-foreground transition-colors inline-flex items-center gap-2">
-          View all resources
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </Link>
-      </motion.div>
+          <motion.ul
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.2 }}
+            className="md:col-span-5 flex flex-col gap-0 border border-border rounded-xl divide-y divide-border bg-surface/50"
+          >
+            {others.map((r, i) => (
+              <li key={r.slug}>
+                <Link
+                  href={`/resources/${r.slug}`}
+                  className="group flex items-start gap-4 p-5 md:p-6 hover:bg-surface transition-colors"
+                >
+                  <span className="text-[11px] font-mono text-muted tracking-widest pt-1 w-8 shrink-0">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[10px] font-mono tracking-[0.2em] uppercase text-muted mb-1.5">
+                      {r.tag} · {r.readingTime} min
+                    </p>
+                    <p className="text-sm md:text-base font-medium text-foreground leading-snug group-hover:text-accent transition-colors">
+                      {r.title}
+                    </p>
+                    <p className="text-xs text-muted mt-1 line-clamp-1">
+                      {r.subtitle}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden
+                    className="text-muted pt-1 transition-transform group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </motion.ul>
+        </div>
+
+        <div className="md:hidden mt-8">
+          <Link
+            href="/resources"
+            className="text-sm text-muted hover:text-foreground transition-colors inline-flex items-center gap-2"
+          >
+            All writing →
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

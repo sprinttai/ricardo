@@ -1,104 +1,202 @@
 import type { Metadata } from "next";
-import { ResourceLayout } from "@/components/ResourceLayout";
+import { GuideLayout } from "@/components/GuideLayout";
+import {
+  GuideCallout,
+  GuideList,
+  GuideCodeBlock,
+  GuidePullQuote,
+} from "@/components/GuideBlocks";
+import { getResource } from "@/lib/resources";
+
+const resource = getResource("claude-plugins")!;
 
 export const metadata: Metadata = {
-  title: "Building Claude Plugins | Ricardo Ramirez",
-  description: "How to build, structure, and distribute Claude plugins. Covers plugin.json, agents, hooks, and getting auto-discovery to work.",
+  title: `${resource.title} | Ricardo Ramirez`,
+  description: resource.description,
+  openGraph: {
+    title: resource.title,
+    description: resource.description,
+    type: "article",
+    authors: ["Ricardo Ramirez"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: resource.title,
+    description: resource.description,
+  },
 };
 
 export default function ClaudePluginsGuide() {
   return (
-    <ResourceLayout
-      tag="Claude Code"
-      title="Building Claude Plugins"
-      subtitle="Extend Claude for your team"
-      intro="Claude plugins let you package reusable workflows, agents, and skills into a distributable unit that any Claude Code user can install. If you find yourself giving Claude the same context repeatedly, or if your team needs consistent behavior across sessions, a plugin is the answer."
+    <GuideLayout
+      resource={resource}
+      lead="Plugins are how you encode your team's way of working and carry it across projects. They are also simpler than most documentation makes them look: directories with conventions, discovered automatically, shared via GitHub. Here is what you actually need to know."
       sections={[
         {
-          heading: "What a plugin is",
+          id: "what",
+          index: "01",
+          eyebrow: "The essence",
+          heading: "What a plugin is.",
           content: (
             <>
-              <p>A Claude plugin is a directory with a defined structure that Claude Code recognizes when installed. At minimum it contains a plugin.json manifest. On top of that, you can include skills (reusable workflow instructions), agents (specialized subagents), and hooks (event-triggered automations).</p>
-              <p>Plugins live in a plugin marketplace or can be installed locally. Once installed, their skills become available as slash commands, their agents become referenceable with @, and their hooks fire automatically on configured events.</p>
+              <p>
+                A plugin is a directory containing some combination of skills, agents, and hooks, with a minimal manifest at the root. Claude Code auto-discovers everything at the plugin root. You do not declare what is inside, the tool finds it.
+              </p>
+              <GuidePullQuote>
+                Conventions over configuration. If you are editing plugin.json to list your skills, you are fighting the tool.
+              </GuidePullQuote>
+              <p>
+                That model is why good plugins stay small. One plugin per concern, composed together in a project, rather than one monolith that tries to own everything.
+              </p>
             </>
           ),
         },
         {
-          heading: "Plugin structure",
+          id: "structure",
+          index: "02",
+          eyebrow: "Layout",
+          heading: "Directory structure.",
           content: (
             <>
-              <div className="p-4 bg-surface border border-border rounded-lg font-mono text-sm text-muted space-y-1">
-                <p>my-plugin/</p>
-                <p className="pl-4">.claude-plugin/</p>
-                <p className="pl-8">plugin.json</p>
-                <p className="pl-4">skills/</p>
-                <p className="pl-8">my-skill/</p>
-                <p className="pl-12">SKILL.md</p>
-                <p className="pl-4">agents/</p>
-                <p className="pl-8">my-agent/</p>
-                <p className="pl-12">AGENT.md</p>
-                <p className="pl-4">hooks/</p>
-                <p className="pl-8">pre-commit/</p>
-                <p className="pl-12">HOOK.md</p>
-              </div>
-              <p className="mt-4">The key rule: skills, agents, and hooks live at the root of the plugin directory. Claude Code uses auto-discovery — it scans these directories and registers everything it finds. You do not need to declare them in plugin.json.</p>
+              <p>
+                The canonical shape. Skills, agents, and hooks live at the plugin root, not in nested folders. This is the most common place people trip.
+              </p>
+              <GuideCodeBlock
+                label="my-plugin/"
+                code={`my-plugin/
+├── plugin.json
+├── skills/
+│   ├── push/SKILL.md
+│   └── pr/SKILL.md
+├── agents/
+│   └── reviewer/AGENT.md
+└── hooks/
+    └── pre-commit/HOOK.md`}
+              />
+              <GuideCallout kind="watch" title="Where people get stuck">
+                <p>
+                  Skills in <code>plugin/src/skills/</code> do not get discovered. They must live at <code>plugin/skills/</code>. Same for agents and hooks. Auto-discovery only scans the root.
+                </p>
+              </GuideCallout>
             </>
           ),
         },
         {
-          heading: "plugin.json",
+          id: "manifest",
+          index: "03",
+          eyebrow: "The manifest",
+          heading: "plugin.json, kept minimal.",
           content: (
             <>
-              <p>The manifest file identifies your plugin and provides metadata. Keep it minimal.</p>
-              <div className="p-4 bg-surface border border-border rounded-lg mt-3">
-                <pre className="text-sm text-foreground font-mono leading-relaxed">{`{
+              <p>
+                Keep this file boring. The more you add, the more you fight auto-discovery.
+              </p>
+              <GuideCodeBlock
+                label="plugin.json"
+                code={`{
   "name": "my-plugin",
-  "description": "What this plugin does",
+  "description": "What this plugin does, in one sentence.",
   "version": "0.1.0",
   "author": { "name": "Your Name" },
   "license": "MIT"
-}`}</pre>
-              </div>
-              <p className="mt-4">Do not add a skills array or agents array to plugin.json. Auto-discovery handles registration. Adding explicit arrays can conflict with discovery and cause skills to not load.</p>
+}`}
+              />
+              <p>
+                Do not add a skills array. Do not add an agents array. Auto-discovery handles registration. Declaring explicitly conflicts with discovery and causes skills to silently fail to load. This is the top-reported plugin bug, and it is almost always a manifest that is trying to do too much.
+              </p>
             </>
           ),
         },
         {
-          heading: "Installation",
+          id: "install",
+          index: "04",
+          eyebrow: "Distribution",
+          heading: "Installation and sharing.",
           content: (
             <>
-              <p>Plugins can be installed from a GitHub repository using the Claude Code plugin system. Once installed, they are cached locally and available in every session.</p>
-              <div className="space-y-3 mt-2">
-                {[
-                  { step: "From GitHub", desc: "Point Claude Code at a GitHub repo containing your plugin. It clones the repo to the plugin marketplace directory and registers the plugin." },
-                  { step: "Local development", desc: "For development, you can symlink or copy your plugin directory directly into the marketplace cache. Changes are picked up on the next session start or after running /reload-plugins." },
-                  { step: "Updating", desc: "Pull changes to the marketplace clone and clear the plugin cache to pick up updates. Claude Code does not auto-update installed plugins." },
-                ].map((item) => (
-                  <div key={item.step} className="pl-4 border-l border-border">
-                    <p className="text-sm font-medium text-foreground mb-1">{item.step}</p>
-                    <p className="text-sm text-muted">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+              <GuideList
+                items={[
+                  {
+                    term: "From GitHub",
+                    desc: "Point Claude Code at a GitHub repo containing your plugin. It clones into the local plugin cache and registers on the next session.",
+                  },
+                  {
+                    term: "Local development",
+                    desc: "Symlink or copy your plugin directory directly into the cache. Run /reload-plugins or start a new session to pick up changes.",
+                  },
+                  {
+                    term: "Updating",
+                    desc: "Pull changes and clear the plugin cache. Claude Code does not auto-update installed plugins, by design, to avoid surprises.",
+                  },
+                  {
+                    term: "Namespacing",
+                    desc: "Agents and skills are prefixed with the plugin name. An agent called reviewer inside my-plugin is invoked as @my-plugin:reviewer.",
+                  },
+                ]}
+              />
             </>
           ),
         },
         {
-          heading: "Common issues",
+          id: "issues",
+          index: "05",
+          eyebrow: "When things break",
+          heading: "Common issues.",
           content: (
             <>
-              <div className="space-y-4">
-                {[
-                  { issue: "Skills not loading", fix: "Check that SKILL.md has user-invocable: true in its frontmatter and that skills live at the plugin root, not in a nested subdirectory. The /reload-plugins count showing 0 is a display bug in some versions — test by actually invoking a skill." },
-                  { issue: "Stale cache", fix: "Changes to the marketplace clone are not picked up until the cache is cleared. Remove the plugin cache directory and reinstall." },
-                  { issue: "Agents not referenced", fix: "Agent names are prefixed with the plugin name. An agent named reviewer in my-plugin is referenced as @my-plugin:reviewer." },
-                ].map((item) => (
-                  <div key={item.issue} className="pl-4 border-l border-border">
-                    <p className="text-sm font-medium text-foreground mb-1">{item.issue}</p>
-                    <p className="text-sm text-muted">{item.fix}</p>
-                  </div>
-                ))}
-              </div>
+              <GuideList
+                items={[
+                  {
+                    term: "Skills are not loading",
+                    desc: "Check SKILL.md has user-invocable: true in frontmatter and lives at the plugin root, not in a nested subdirectory. Test by invoking a skill rather than trusting the reload count.",
+                  },
+                  {
+                    term: "Stale cache",
+                    desc: "Marketplace clone changes are not picked up until the cache is cleared. Remove the plugin cache directory and reinstall.",
+                  },
+                  {
+                    term: "Agents not referenced",
+                    desc: "Agent names are prefixed by plugin name. Use @plugin-name:agent-name, not just @agent-name.",
+                  },
+                  {
+                    term: "Hook not firing",
+                    desc: "Check HOOK.md has the correct event in frontmatter (pre-commit, post-task, etc.) and that the hook script is executable if it shells out.",
+                  },
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          id: "steal",
+          index: "06",
+          eyebrow: "Worth building",
+          heading: "Plugins worth stealing.",
+          content: (
+            <>
+              <p>
+                Patterns I have shipped across client projects that are worth starting from:
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "A dev-workflow plugin",
+                    desc: "Skills for push, pr, check, new-feature. Agents for reviewer, security, qa. One plugin covers the daily surface of engineering work.",
+                  },
+                  {
+                    term: "A brand plugin",
+                    desc: "Hooks that load your design tokens. A skill that scaffolds a new component in your house style. Saves the \"does this look right\" back-and-forth.",
+                  },
+                  {
+                    term: "A compliance plugin",
+                    desc: "Hooks that block committing secrets. Skills that produce SOC2-ready audit notes. Guardrails, automated.",
+                  },
+                  {
+                    term: "A content plugin",
+                    desc: "Skills for drafting LinkedIn posts, blog posts, newsletters in your voice. Your voice, encoded, reusable.",
+                  },
+                ]}
+              />
             </>
           ),
         },

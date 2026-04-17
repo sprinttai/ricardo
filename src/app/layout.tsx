@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
+import { Instrument_Serif } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
-export const metadataBase = new URL("https://ricardobuilds.com");
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://ricardobuilds.com"),
   title: "Ricardo Ramirez | Product Builder",
   description:
     "Product Builder and Founder of Sprintt with 10+ years shipping B2C, B2B, and B2B2C SaaS. I bridge strategy, design, and engineering to ship things people love.",
@@ -105,7 +113,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}>
       <head>
         <script
           type="application/ld+json"
