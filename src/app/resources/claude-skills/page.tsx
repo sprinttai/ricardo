@@ -1,168 +1,223 @@
 import type { Metadata } from "next";
-import { ResourceLayout } from "@/components/ResourceLayout";
+import { GuideLayout } from "@/components/GuideLayout";
+import {
+  GuideCallout,
+  GuideList,
+  GuideCodeBlock,
+  GuidePullQuote,
+} from "@/components/GuideBlocks";
+import { getResource } from "@/lib/resources";
+
+const resource = getResource("claude-skills")!;
 
 export const metadata: Metadata = {
-  title: "Claude Skills Guide | Ricardo Ramirez",
-  description:
-    "How to build reusable skills that give Claude repeatable, consistent behavior on demand. The SKILL.md format explained.",
+  title: `${resource.title} | Ricardo Ramirez`,
+  description: resource.description,
+  openGraph: {
+    title: resource.title,
+    description: resource.description,
+    type: "article",
+    authors: ["Ricardo Ramirez"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: resource.title,
+    description: resource.description,
+  },
 };
 
 export default function ClaudeSkillsGuide() {
   return (
-    <ResourceLayout
-      tag="Claude Code"
-      title="Claude Skills Guide"
-      subtitle="Turn workflows into slash commands"
-      intro="A Claude skill is a packaged workflow instruction that Claude can execute on demand. Instead of re-explaining how you want something done every session, you encode it once in a SKILL.md file and invoke it as a slash command. This guide covers how to build skills that actually work."
+    <GuideLayout
+      resource={resource}
+      lead="Skills are how you give Claude Code repeatable, consistent behavior on demand. A skill is a named procedure the tool can invoke with a slash command. If you do something weekly and it has a clear shape, it should be a skill."
       sections={[
         {
-          heading: "What a skill is",
+          id: "what",
+          heading: "What a skill is.",
           content: (
             <>
               <p>
-                Think of a skill as a detailed standard operating procedure that
-                Claude follows when invoked. It can include step-by-step
-                instructions, decision trees, output formats, quality checks,
-                and anything else that defines how a workflow should be
-                executed.
+                A skill is a markdown file, SKILL.md, with frontmatter that
+                describes the skill and a body that describes the procedure.
+                When marked user-invocable, it becomes a slash command in Claude
+                Code. Typing <code>/push</code> invokes the push skill. That is
+                it.
               </p>
+              <GuidePullQuote>
+                Skills are procedures. Agents are judgment. Use the right tool.
+              </GuidePullQuote>
               <p>
-                Once a skill is defined in a plugin and installed, it becomes a
-                slash command: /plugin-name:skill-name. Claude reads the
-                SKILL.md at invocation time and follows it as the authoritative
-                instruction set for that workflow.
+                Skills are the mechanism you reach for when the steps are
+                knowable up front. The agent does not need to think hard, it
+                needs to remember to do A, then B, then C, consistently.
               </p>
             </>
           ),
         },
         {
-          heading: "SKILL.md format",
+          id: "format",
+          heading: "SKILL.md explained.",
           content: (
             <>
-              <p>
-                Every skill starts with a frontmatter block, followed by the
-                skill body.
-              </p>
-              <div className="bg-surface border-border mt-3 overflow-x-auto rounded-lg border p-5">
-                <pre className="text-foreground font-mono text-sm leading-relaxed">{`---
-name: my-skill
+              <GuideCodeBlock
+                label="skills/push/SKILL.md"
+                code={`---
+name: push
+description: Stage, commit with conventional commit format, and push safely.
 user-invocable: true
-description: "What this skill does and when to use it"
 ---
 
-## Step 1: Do this first
-Instructions for step 1.
+## When to use
+Use when the user asks to push changes, commit, or save work.
 
-## Step 2: Then this
-Instructions for step 2.
+## Steps
+1. Run \`git status\`. If there are no changes, exit with a message.
+2. Run \`git diff\` on staged and unstaged changes. Summarize the diff.
+3. Draft a conventional commit message. Confirm it with the user.
+4. Stage the appropriate files. Never use \`git add -A\` if .env files are present.
+5. Commit with the confirmed message. Never pass --no-verify.
+6. Push to the current branch. Do not force push.
 
-## Step 3: Finish with this
-Final step instructions.`}</pre>
-              </div>
-              <div className="mt-4 space-y-3">
-                {[
-                  {
-                    field: "name",
-                    desc: "The skill identifier. Combined with the plugin name to form the slash command: /plugin:name.",
-                  },
-                  {
-                    field: "user-invocable",
-                    desc: "Set to true to register this skill as a slash command users can invoke directly. Required for /slash-command access.",
-                  },
-                  {
-                    field: "description",
-                    desc: "What the skill does. Claude uses this to decide when to proactively suggest or use the skill. Be specific about triggers.",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.field}
-                    className="border-border border-b pb-4 last:border-0"
-                  >
-                    <p className="text-foreground mb-1 font-mono text-sm font-medium">
-                      {item.field}
-                    </p>
-                    <p className="text-base">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+## Non-goals
+- Do not push to main or master without explicit confirmation.
+- Do not rebase or reset.`}
+              />
+              <GuideCallout kind="key" title="The three fields that matter">
+                <p>
+                  <strong>name</strong> is the slash command.{" "}
+                  <strong>description</strong> is what Claude reads when
+                  deciding to invoke. <strong>user-invocable: true</strong> is
+                  the difference between a docs file and a working command.
+                </p>
+              </GuideCallout>
             </>
           ),
         },
         {
-          heading: "Writing good skill bodies",
+          id: "build",
+          heading: "Skills worth building first.",
           content: (
             <>
               <p>
-                The skill body is where most people underinvest. Vague
-                instructions produce vague behavior. The best skills are written
-                like instructions for a smart person who has never done this
-                task before.
+                Do not build a kitchen sink. Build the handful of skills that
+                cover the work you actually do every week.
               </p>
-              <div className="mt-2 space-y-4">
-                {[
+              <GuideList
+                items={[
                   {
-                    title: "Be explicit about sequence",
-                    desc: "Use numbered steps. Claude follows them in order. If the order matters, make it obvious. If a step depends on a previous one, say so.",
+                    term: "/push",
+                    desc: "Stage, commit, push, with guardrails. The one skill that pays for itself the most.",
                   },
                   {
-                    title: "Define done",
-                    desc: "Include a completion criteria section. What does a successful execution look like? What should be verified before the skill is considered complete?",
+                    term: "/pr",
+                    desc: "Generate a PR from the current branch with a structured body. Summary, why, test plan.",
                   },
                   {
-                    title: "Handle edge cases",
-                    desc: "What should happen if a file does not exist? If a command fails? If input is ambiguous? Skills that handle edge cases gracefully feel reliable. Skills that do not feel broken.",
+                    term: "/check",
+                    desc: "Run lint, typecheck, and tests. Summarize failures. Offer to fix simple ones.",
                   },
                   {
-                    title: "Include quality checks",
-                    desc: "Add explicit checks at the end: review for common mistakes, validate output format, confirm nothing was skipped. Claude will follow these if you include them.",
+                    term: "/new-feature",
+                    desc: "Create a feature branch from latest main with a conventional name. Saves five seconds and one typo.",
                   },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="border-border border-b pb-4 last:border-0"
-                  >
-                    <p className="text-foreground mb-1 font-medium">
-                      {item.title}
-                    </p>
-                    <p className="text-base">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+                  {
+                    term: "/component",
+                    desc: "Scaffold a component file that follows your conventions. Named export, right directory, test stub.",
+                  },
+                ]}
+              />
             </>
           ),
         },
         {
-          heading: "Practical examples",
+          id: "vs",
+          heading: "Skill or agent?",
           content: (
             <>
-              <p>These are skill types that deliver immediate value:</p>
-              <div className="mt-2 space-y-3">
-                {[
+              <p>
+                A common trap is building a skill where you actually needed an
+                agent, or vice versa. The rule of thumb:
+              </p>
+              <GuideList
+                items={[
                   {
-                    name: "push",
-                    desc: "Stage, commit with conventional commit format, run quality checks, and push to the current branch. Ensures nothing gets committed with secrets, debug logs, or unreviewed changes.",
+                    term: "Use a skill when the steps are clear",
+                    desc: "The procedure is knowable up front. Consistency matters more than creativity. /push, /pr, /check.",
                   },
                   {
-                    name: "pr",
-                    desc: "Generate a pull request with a structured description based on the diff. Summarizes what changed, why, and what to test.",
+                    term: "Use an agent when judgment is needed",
+                    desc: "The work requires a specialist lens. Security review. Design critique. Architecture assessment. A system prompt shapes how it thinks, not what steps it runs.",
                   },
                   {
-                    name: "component",
-                    desc: "Scaffold a new UI component following the project's conventions. Includes the component file, a test file, and an export update.",
+                    term: "Compose them",
+                    desc: "A /check skill can call an @security agent. Skills are the mechanics. Agents are the brains. They work best together.",
+                  },
+                ]}
+              />
+            </>
+          ),
+        },
+        {
+          id: "scope",
+          heading: "Keep it tight.",
+          content: (
+            <>
+              <p>
+                The best skills have the same shape. One job. Clear guardrails.
+                Refuses to go out of scope. Four principles:
+              </p>
+              <GuideList
+                items={[
+                  {
+                    term: "One outcome",
+                    desc: "A skill does one thing. If it is branching into three modes, it is actually three skills.",
                   },
                   {
-                    name: "review",
-                    desc: "Review staged changes for common issues before commit: security vulnerabilities, missing error handling, console.logs, and code style.",
+                    term: "Explicit non-goals",
+                    desc: "List what the skill does not do. Prevents scope creep and subtle misuse.",
                   },
-                ].map((item) => (
-                  <div key={item.name} className="flex gap-4">
-                    <span className="text-foreground mt-0.5 w-24 shrink-0 font-mono text-sm font-medium">
-                      {item.name}
-                    </span>
-                    <p className="text-base">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
+                  {
+                    term: "Confirm before destructive actions",
+                    desc: "Anything that rewrites history, pushes remote, or drops data gets a confirmation step. Always.",
+                  },
+                  {
+                    term: "Fail loudly",
+                    desc: "If a precondition is not met, stop and say why. Do not guess. Guessing is how skills become footguns.",
+                  },
+                ]}
+              />
+              <GuidePullQuote attribution="Design principle I borrow from good CLIs">
+                Do one thing well. Say what you are about to do. Let me say no.
+              </GuidePullQuote>
+            </>
+          ),
+        },
+        {
+          id: "distribute",
+          heading: "Distribution via plugins.",
+          content: (
+            <>
+              <p>
+                A single skill lives in <code>.claude/skills/</code> inside a
+                project. To share skills across projects or teams, bundle them
+                in a plugin and install the plugin.
+              </p>
+              <GuideCodeBlock
+                label="team-skills/"
+                code={`team-skills/
+├── plugin.json
+└── skills/
+    ├── push/SKILL.md
+    ├── pr/SKILL.md
+    ├── check/SKILL.md
+    └── component/SKILL.md`}
+              />
+              <p>
+                One skill plugin per team, kept on GitHub, installed by every
+                engineer. Everyone gets the same slash commands, the same
+                guardrails, the same voice.
+              </p>
             </>
           ),
         },

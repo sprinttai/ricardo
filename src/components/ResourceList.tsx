@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type { resources } from "@/lib/resources";
+import type { Resource } from "@/lib/resources";
 
-export function ResourceList({ items }: { items: typeof resources }) {
+export function ResourceList({ items }: { items: Resource[] }) {
   return (
     <ul className="border-foreground border-t">
       {items.map((r) => (
@@ -13,7 +13,12 @@ export function ResourceList({ items }: { items: typeof resources }) {
             <h3 className="text-foreground group-hover:decoration-foreground text-xl font-semibold tracking-tight underline decoration-transparent decoration-2 underline-offset-4 transition-colors md:text-2xl">
               {r.title}
             </h3>
-            <p className="text-muted leading-relaxed">{r.description}</p>
+            <div>
+              <p className="text-muted leading-relaxed">{r.description}</p>
+              <p className="text-foreground mt-2 text-sm">
+                {r.readingTime} minute read
+              </p>
+            </div>
           </Link>
         </li>
       ))}

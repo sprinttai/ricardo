@@ -6,6 +6,13 @@ type Status = "idle" | "sending" | "success" | "error";
 
 const field =
   "w-full rounded-lg border border-muted bg-white px-4 py-3 text-base text-foreground placeholder:text-muted";
+const topics = [
+  "AI Strategy",
+  "Product Ops",
+  "Embedded Build",
+  "Advisory",
+  "Other",
+];
 const fallbackError =
   "Your message did not send. Try again, or reach me on LinkedIn.";
 
@@ -17,12 +24,18 @@ export function ContactSection() {
     e.preventDefault();
     const form = e.currentTarget;
     setStatus("sending");
+    const { topic, message, ...sender } = Object.fromEntries(
+      new FormData(form)
+    );
 
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        body: JSON.stringify({
+          ...sender,
+          message: `[${topic}] ${message}`,
+        }),
       });
       if (!res.ok) {
         const json = await res.json().catch(() => null);
@@ -47,13 +60,20 @@ export function ContactSection() {
           </h2>
           <p className="text-muted mt-6 max-w-sm text-lg leading-relaxed">
             Whether you need a product leader, an AI strategy, or just want to
-            pressure-test an idea, reach out.
+            pressure-test an idea, reach out. I read every message and reply
+            within 48 hours.
           </p>
+          <a
+            href="mailto:ricardo@sprintt.ai"
+            className="text-foreground mt-6 block w-fit font-medium underline underline-offset-4 hover:decoration-2"
+          >
+            ricardo@sprintt.ai
+          </a>
           <a
             href="https://www.linkedin.com/in/rdr7"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground mt-6 inline-block font-medium underline underline-offset-4 hover:decoration-2"
+            className="text-foreground mt-3 inline-block font-medium underline underline-offset-4 hover:decoration-2"
           >
             Message me on LinkedIn
           </a>
@@ -85,6 +105,16 @@ export function ContactSection() {
               required
               className={field}
             />
+          </div>
+          <div>
+            <label htmlFor="topic" className="mb-2 block text-sm font-medium">
+              What do you need?
+            </label>
+            <select id="topic" name="topic" className={field}>
+              {topics.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
           </div>
           <div>
             <label htmlFor="message" className="mb-2 block text-sm font-medium">

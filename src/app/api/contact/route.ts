@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const toEmail = process.env.CONTACT_TO_EMAIL ?? "ricardo@sprintt.ai";
-
 export async function POST(request: Request) {
   const body = await request.json();
   const { name, email, message } = body;
@@ -14,6 +11,17 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: "Contact form is not configured. Please email directly." },
+      { status: 500 }
+    );
+  }
+
+  const toEmail = process.env.CONTACT_TO_EMAIL ?? "ricardo@sprintt.ai";
+  const resend = new Resend(apiKey);
 
   const { error } = await resend.emails.send({
     from: "Portfolio Contact <noreply@contact.sprintt.ai>",

@@ -50,7 +50,8 @@ Personal portfolio for Ricardo Ramirez, Product Builder and Founder & Lead AI Co
 - `CaseStudyLayout`: shared layout for all `/work/*` pages. Pages supply content only.
 - `CaseStudyNav`: prev/next between case studies, driven by `src/lib/case-studies.ts`
 - `ContentSection`: sticky heading beside long-form content
-- `ResourceLayout`: shared layout for all resource guide pages
+- `GuideLayout`: shared layout for all guide pages, with contents, progress, share links and read next. `GuideBlocks` holds the quote, callout, list, table, code and prompt blocks.
+- `lib/og.tsx`: link preview image for each guide
 - `ResourceList`: guide rows, driven by `src/lib/resources.ts`
 - `AboutSection`, `ResourcesTeaser`, `ContactSection`: homepage sections
 - `SprinttCta`, `AboutCta`: black closing bands on inner pages
