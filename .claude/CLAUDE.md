@@ -38,6 +38,7 @@ Personal portfolio for Ricardo Ramirez, Product Builder and Founder & Lead AI Co
 - `PageShell`: skip link, `NavBar`, main landmark, `SiteFooter`. Wraps every page.
 - `HeroSection` and `ResultsBoard`: who Ricardo is and three before and after results, on one screen
 - `Chev`: the Sprintt double chevron, used for "to" between two figures
+- `ChevronField`: quiet moving background for the hero, Sprintt, contact and closing bands. Engine in `src/lib/field/`. Needs `relative isolate` on its section.
 - `chasten/ChastenSection`: Ricardo's own app. Screens in `public/chasten` must match the current release.
 - `SprinttSection`: one confidential client's year (`sprintt/YearTrack`), then client websites (`sprintt/SiteStrip`, driven by `src/lib/sites.ts`)
 - `PageTransitions`: page changes wipe across led by a chevron, using the View Transitions API
@@ -91,7 +92,7 @@ Committed (no secrets):
 ## Design
 Read `.claude/brand.md` before any UI work.
 - Palette: Chalk (off-white bg, rich black text/accents)
-- Motion: one look per idea, one-time entrances, chevron wipes. No dots, scroll-played scenes, loops or autoplay. See brand.md
+- Motion: one look per idea, one-time entrances, chevron wipes. No dots, scroll-played scenes or autoplay. `ChevronField` is the only looping motion. See brand.md
 - Typography: Geist Sans, tight tracking on headings (`tracking-tight`)
 - Max content width: `max-w-5xl mx-auto`
 - Section padding: `py-32` desktop, `py-24` on inner page sections

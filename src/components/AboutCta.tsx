@@ -1,9 +1,15 @@
+import { ChevronField } from "@/components/ChevronField";
+
 const button =
   "inline-flex rounded-lg px-6 py-3 text-sm font-medium transition-colors";
 
 export function AboutCta() {
   return (
-    <section data-nav="dark" className="bg-foreground text-background">
+    <section
+      data-nav="dark"
+      className="bg-foreground text-background relative isolate"
+    >
+      <ChevronField tone="dark" flowing />
       <div className="mx-auto grid max-w-5xl gap-16 px-8 py-24 md:grid-cols-2">
         <div>
           <h2 className="text-3xl font-semibold tracking-tight">Hiring?</h2>

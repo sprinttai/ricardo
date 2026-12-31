@@ -35,14 +35,21 @@
 ## The chevron
 - Borrowed from the Sprintt logo, and the one device on the site. It always means "this became that" or "this led to that".
 - `Chev` stands for "to" between a before and an after. `chev-shape` and `chev-notch` (globals.css) cut blocks into chevrons. `--tip` sets the point.
-- Use it large and solid. Never as scattered decoration, a pattern or a field of small marks.
+- Use it large and solid in content. Small ones appear only in the chevron field below.
+
+## The chevron field
+- `ChevronField`: a quiet moving background, taken from sprintt.ai. Loose marks drift until a chevron-shaped wave lines them up. It says what the headline says: strategy becomes execution.
+- Where: the hero, the top of the Sprintt section, contact, and the black closing bands (`flowing`). Keep the other sections plain so it stays special.
+- On contact, the field lines up as the form is filled in.
+- Subtle always: it fades out around text, blocks and section edges. Add `data-quiet` to anything else it should avoid.
+- The marks must read as chevrons. Never swap them for dots or particles.
 
 ## Motion
 - **One look per idea.** A reader should get each section without scrolling through steps. No pinned or scroll-played scenes.
 - Entrances play once and quickly: the results board opens, the year lines up, career bars draw, the phones fan out.
 - Page changes and the phone menu wipe across, led by a chevron.
 - Easing: `cubic-bezier(0.65, 0, 0.15, 1)`, 0.3s to 0.9s.
-- No dots, particles, circle reveals, loops or autoplay. No fade-up on every section. Everything must read with motion turned off.
+- No dots, particles, circle reveals or autoplay. The chevron field is the only thing that keeps moving. No fade-up on every section. Everything must read with motion turned off.
 
 ## Visual Tone
 Clean, editorial, minimal. Large type does the work — no decorative elements.
