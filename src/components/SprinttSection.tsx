@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronField } from "@/components/ChevronField";
 import { SiteStrip } from "./sprintt/SiteStrip";
 import { YearTrack } from "./sprintt/YearTrack";
 
@@ -11,8 +12,9 @@ export function SprinttSection() {
     <section
       id="sprintt"
       data-nav="dark"
-      className="bg-foreground text-background scroll-mt-0"
+      className="bg-foreground text-background relative isolate scroll-mt-0"
     >
+      <ChevronField tone="dark" className="bottom-auto h-176" />
       <div className="mx-auto max-w-5xl px-8 py-24 md:py-32">
         <Image
           src="/brand/logos/svg/White logo - no background.svg"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronField } from "@/components/ChevronField";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -13,12 +14,23 @@ const topics = [
   "Advisory",
   "Other",
 ];
+const required = ["name", "email", "message"];
 const fallbackError =
   "Your message did not send. Try again, or reach me on LinkedIn.";
 
 export function ContactSection() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const [ready, setReady] = useState(0);
+
+  /** The field behind the form lines up as the message comes together. */
+  function measure(e: React.FormEvent<HTMLFormElement>) {
+    const { elements } = e.currentTarget;
+    const done = required.filter((name) =>
+      (elements.namedItem(name) as HTMLInputElement).checkValidity()
+    );
+    setReady(done.length / required.length);
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -52,7 +64,8 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="border-border border-t">
+    <section id="contact" className="border-border relative isolate border-t">
+      <ChevronField progress={ready} />
       <div className="mx-auto grid max-w-5xl gap-12 px-8 py-24 md:grid-cols-2 md:gap-16 md:py-32">
         <div>
           <h2 className="text-foreground text-5xl leading-none font-semibold tracking-tighter md:text-6xl">
@@ -79,7 +92,7 @@ export function ContactSection() {
           </a>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} onInput={measure} className="space-y-6">
           <div>
             <label htmlFor="name" className="mb-2 block text-sm font-medium">
               Name

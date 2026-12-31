@@ -41,7 +41,8 @@ export default function PromptGuide() {
                 A question asks for an answer. A brief provides context,
                 constraints, and a clear definition of what good looks like. The
                 difference in output quality is not incremental. It is the
-                difference between a Google result and a senior analyst&apos;s memo.
+                difference between a Google result and a senior analyst&apos;s
+                memo.
               </p>
               <p>
                 The people who get great output from AI are not using secret
