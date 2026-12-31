@@ -1,63 +1,18 @@
 import type { ReactNode } from "react";
 
-export function GuideSection({
-  id,
-  index,
-  eyebrow,
-  heading,
-  children,
-}: {
-  id: string;
-  index: string;
-  eyebrow?: string;
-  heading: string;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      id={id}
-      className="scroll-mt-24 border-t border-border py-12 md:py-16 first:border-0 first:pt-0"
-    >
-      <div className="flex items-center gap-3 mb-6">
-        <span className="text-[11px] font-mono text-muted tracking-[0.22em] uppercase">
-          §{index}
-        </span>
-        {eyebrow && (
-          <>
-            <span aria-hidden className="h-px w-8 bg-hairline" />
-            <span className="text-[11px] font-mono text-muted tracking-widest uppercase">
-              {eyebrow}
-            </span>
-          </>
-        )}
-      </div>
-      <h2 className="font-serif text-3xl md:text-4xl tracking-tight text-foreground mb-6 md:mb-8">
-        {heading}
-      </h2>
-      <div className="prose-guide space-y-5 text-muted text-[17px] leading-[1.75] md:text-lg md:leading-[1.75]">
-        {children}
-      </div>
-    </section>
-  );
-}
-
-export function GuidePullQuote({
-  children,
-  attribution,
-}: {
+interface PullQuoteProps {
   children: ReactNode;
   attribution?: string;
-}) {
+}
+
+export function GuidePullQuote({ children, attribution }: PullQuoteProps) {
   return (
-    <figure className="my-10 md:my-14 py-8 md:py-10 border-y border-border">
-      <blockquote className="font-serif text-2xl md:text-4xl italic leading-[1.2] tracking-tight text-foreground">
-        <span className="text-hairline" aria-hidden>“</span>
-        {children}
-        <span className="text-hairline" aria-hidden>”</span>
+    <figure className="border-foreground my-12 border-y py-10 md:my-14">
+      <blockquote className="text-foreground text-3xl leading-tight font-semibold tracking-tight text-balance md:text-4xl md:leading-tight">
+        “{children}”
       </blockquote>
       {attribution && (
-        <figcaption className="mt-5 flex items-center gap-3 text-xs font-mono text-muted tracking-wide">
-          <span className="h-px w-8 bg-foreground inline-block" />
+        <figcaption className="text-muted mt-5 text-sm">
           {attribution}
         </figcaption>
       )}
@@ -65,32 +20,24 @@ export function GuidePullQuote({
   );
 }
 
-export function GuideCallout({
-  kind = "key",
-  title,
-  children,
-}: {
-  kind?: "key" | "watch" | "tip";
+const calloutLabels = { key: "Key point", watch: "Watch out", tip: "Tip" };
+
+interface CalloutProps {
+  kind?: keyof typeof calloutLabels;
   title: string;
   children: ReactNode;
-}) {
-  const label =
-    kind === "key" ? "Key point" : kind === "watch" ? "Watch out" : "Tip";
+}
+
+export function GuideCallout({ kind = "key", title, children }: CalloutProps) {
   return (
     <aside
-      className="not-prose my-8 p-5 md:p-6 rounded-xl border border-border bg-surface"
-      role="note"
-      aria-label={label}
+      aria-label={calloutLabels[kind]}
+      className="border-foreground my-8 border-l-4 py-1 pl-6"
     >
-      <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">
-        {label}
+      <p className="text-foreground text-lg font-semibold">
+        {calloutLabels[kind]}: {title}
       </p>
-      <p className="text-base font-semibold text-foreground mb-2 font-serif">
-        {title}
-      </p>
-      <div className="text-sm md:text-base text-muted leading-relaxed space-y-3">
-        {children}
-      </div>
+      <div className="mt-2 space-y-3 text-base leading-relaxed">{children}</div>
     </aside>
   );
 }
@@ -101,64 +48,66 @@ export function GuideList({
   items: { term: string; desc: string }[];
 }) {
   return (
-    <ul className="not-prose my-6 space-y-5 md:space-y-6">
-      {items.map((item, i) => (
-        <li
-          key={i}
-          className="grid grid-cols-[auto_1fr] gap-4 md:gap-6 items-start"
-        >
-          <span className="text-[11px] font-mono text-muted tracking-widest pt-1.5">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <div>
-            <p className="text-base md:text-lg font-semibold text-foreground mb-1 leading-snug">
-              {item.term}
-            </p>
-            <p className="text-sm md:text-base text-muted leading-relaxed">
-              {item.desc}
-            </p>
-          </div>
-        </li>
+    <dl className="border-border my-8 border-t">
+      {items.map((item) => (
+        <div key={item.term} className="border-border border-b py-5">
+          <dt className="text-foreground text-lg leading-snug font-semibold">
+            {item.term}
+          </dt>
+          <dd className="mt-1.5 text-base leading-relaxed">{item.desc}</dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   );
 }
 
-export function GuideComparison({
-  left,
-  right,
-  rows,
-}: {
+interface ComparisonProps {
   left: string;
   right: string;
   rows: { label: string; left: string; right: string }[];
-}) {
+}
+
+export function GuideComparison({ left, right, rows }: ComparisonProps) {
   return (
-    <div className="not-prose my-8 overflow-hidden rounded-xl border border-border bg-background">
-      <div className="grid grid-cols-[1fr_1.2fr_1.2fr] text-xs font-mono uppercase tracking-[0.18em] text-muted bg-surface">
-        <div className="px-4 py-3 md:px-6" aria-hidden />
-        <div className="px-4 py-3 md:px-6 border-l border-border">{left}</div>
-        <div className="px-4 py-3 md:px-6 border-l border-border text-foreground">
-          {right}
-        </div>
-      </div>
-      <ul className="divide-y divide-border">
-        {rows.map((r) => (
-          <li
-            key={r.label}
-            className="grid grid-cols-[1fr_1.2fr_1.2fr] text-sm md:text-base"
+    <table className="border-foreground my-8 w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-xl border text-left text-sm md:text-base">
+      <thead>
+        <tr>
+          <th scope="col" className="w-[28%] bg-white p-3 md:p-5">
+            <span className="sr-only">What differs</span>
+          </th>
+          <th
+            scope="col"
+            className="text-foreground bg-white p-3 font-semibold md:p-5"
           >
-            <p className="px-4 py-4 md:px-6 text-muted">{r.label}</p>
-            <p className="px-4 py-4 md:px-6 border-l border-border text-muted leading-relaxed">
+            {left}
+          </th>
+          <th
+            scope="col"
+            className="bg-foreground text-background p-3 font-semibold md:p-5"
+          >
+            {right}
+          </th>
+        </tr>
+      </thead>
+      <tbody className="align-top leading-snug">
+        {rows.map((r) => (
+          <tr key={r.label}>
+            <th
+              scope="row"
+              className="border-border border-t bg-white p-3 font-normal md:p-5"
+            >
+              {r.label}
+            </th>
+            <td className="border-border border-t bg-white p-3 md:p-5">
               {r.left}
-            </p>
-            <p className="px-4 py-4 md:px-6 border-l border-border text-foreground leading-relaxed">
+            </td>
+            <td className="bg-foreground text-background border-t border-white/20 p-3 md:p-5">
               {r.right}
-            </p>
-          </li>
+            </td>
+          </tr>
         ))}
-      </ul>
-    </div>
+      </tbody>
+    </table>
   );
 }
 
@@ -170,16 +119,19 @@ export function GuideCodeBlock({
   code: string;
 }) {
   return (
-    <div className="not-prose my-6 rounded-xl border border-border bg-surface overflow-hidden">
+    <figure className="border-border my-8 overflow-hidden rounded-xl border bg-white">
       {label && (
-        <div className="px-4 py-2.5 border-b border-border text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
+        <figcaption className="border-border border-b px-5 py-3 text-sm">
           {label}
-        </div>
+        </figcaption>
       )}
-      <pre className="px-4 py-4 text-[13px] md:text-sm font-mono text-foreground leading-relaxed overflow-x-auto whitespace-pre">
+      <pre
+        tabIndex={0}
+        className="text-foreground overflow-x-auto p-5 font-mono text-sm leading-relaxed"
+      >
         <code>{code}</code>
       </pre>
-    </div>
+    </figure>
   );
 }
 
@@ -191,18 +143,13 @@ export function GuidePrompt({
   prompt: string;
 }) {
   return (
-    <div className="not-prose my-6 rounded-xl border border-border overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-2.5 bg-foreground text-background">
-        <span className="text-[11px] font-mono uppercase tracking-[0.18em]">
-          {label}
-        </span>
-        <span className="text-[11px] font-mono text-background/60 tracking-wide">
-          Prompt
-        </span>
-      </div>
-      <p className="px-4 py-5 md:px-5 md:py-6 bg-surface text-sm md:text-[15px] font-mono leading-relaxed text-foreground whitespace-pre-wrap">
+    <figure className="border-foreground my-8 overflow-hidden rounded-xl border">
+      <figcaption className="bg-foreground text-background px-5 py-3 text-sm font-medium">
+        {label}
+      </figcaption>
+      <p className="text-foreground bg-white p-5 font-mono text-sm leading-relaxed whitespace-pre-wrap">
         {prompt}
       </p>
-    </div>
+    </figure>
   );
 }

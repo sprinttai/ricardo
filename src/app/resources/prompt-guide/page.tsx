@@ -34,38 +34,41 @@ export default function PromptGuide() {
       sections={[
         {
           id: "shift",
-          index: "01",
-          eyebrow: "The mental model",
           heading: "From questions to briefs.",
           content: (
             <>
               <p>
-                A question asks for an answer. A brief provides context, constraints, and a clear definition of what good looks like. The difference in output quality is not incremental. It is the difference between a Google result and a senior analyst's memo.
+                A question asks for an answer. A brief provides context,
+                constraints, and a clear definition of what good looks like. The
+                difference in output quality is not incremental. It is the
+                difference between a Google result and a senior analyst&apos;s memo.
               </p>
               <p>
-                The people who get great output from AI are not using secret prompts. They are writing better briefs. That is the entire skill.
+                The people who get great output from AI are not using secret
+                prompts. They are writing better briefs. That is the entire
+                skill.
               </p>
               <GuidePullQuote>
-                Prompt quality is output quality. The model is not failing you. The brief is.
+                Prompt quality is output quality. The model is not failing you.
+                The brief is.
               </GuidePullQuote>
             </>
           ),
         },
         {
           id: "anatomy",
-          index: "02",
-          eyebrow: "The recipe",
           heading: "Four parts of a good prompt.",
           content: (
             <>
               <p>
-                Every prompt that produces useful output has the same four elements. When an output misses, one of these is underspecified.
+                Every prompt that produces useful output has the same four
+                elements. When an output misses, one of these is underspecified.
               </p>
               <GuideList
                 items={[
                   {
                     term: "Role",
-                    desc: "Who should the model think it is? \"You are a senior product strategist reviewing a pricing proposal\" produces different output than no role at all.",
+                    desc: 'Who should the model think it is? "You are a senior product strategist reviewing a pricing proposal" produces different output than no role at all.',
                   },
                   {
                     term: "Context",
@@ -73,7 +76,7 @@ export default function PromptGuide() {
                   },
                   {
                     term: "Task",
-                    desc: "Be specific. Not \"write something about onboarding\" but \"write a three-paragraph executive summary of the onboarding problems surfaced in the five interviews below.\"",
+                    desc: 'Be specific. Not "write something about onboarding" but "write a three-paragraph executive summary of the onboarding problems surfaced in the five interviews below."',
                   },
                   {
                     term: "Output format",
@@ -83,7 +86,9 @@ export default function PromptGuide() {
               />
               <GuideCallout kind="tip" title="The one-line version">
                 <p>
-                  Role, context, task, format. If the output is weak, audit which of those four you underspecified, fix only that, rerun. Ninety percent of bad prompts are missing one of them.
+                  Role, context, task, format. If the output is weak, audit
+                  which of those four you underspecified, fix only that, rerun.
+                  Ninety percent of bad prompts are missing one of them.
                 </p>
               </GuideCallout>
             </>
@@ -91,13 +96,12 @@ export default function PromptGuide() {
         },
         {
           id: "templates",
-          index: "03",
-          eyebrow: "Steal these",
           heading: "Templates for PM work.",
           content: (
             <>
               <p>
-                These are prompts I use weekly. Paste, fill in the brackets, iterate. They are shaped, not magic.
+                These are prompts I use weekly. Paste, fill in the brackets,
+                iterate. They are shaped, not magic.
               </p>
               <GuidePrompt
                 label="Customer research synthesis"
@@ -120,8 +124,6 @@ export default function PromptGuide() {
         },
         {
           id: "mistakes",
-          index: "04",
-          eyebrow: "Fix these first",
           heading: "The four mistakes.",
           content: (
             <>
@@ -129,11 +131,11 @@ export default function PromptGuide() {
                 items={[
                   {
                     term: "Being vague",
-                    desc: "\"Make this better\" tells the model nothing. Tell it what better means. More concise. Less hedging. Written for a non-technical audience. Be specific about the direction.",
+                    desc: '"Make this better" tells the model nothing. Tell it what better means. More concise. Less hedging. Written for a non-technical audience. Be specific about the direction.',
                   },
                   {
                     term: "One-shot thinking",
-                    desc: "Treat AI like a conversation, not a vending machine. If the first output misses, refine. \"Close, but too formal. Rewrite paragraph two in a direct voice, cut qualifiers.\"",
+                    desc: 'Treat AI like a conversation, not a vending machine. If the first output misses, refine. "Close, but too formal. Rewrite paragraph two in a direct voice, cut qualifiers."',
                   },
                   {
                     term: "Accepting the first draft",
@@ -150,31 +152,30 @@ export default function PromptGuide() {
         },
         {
           id: "advanced",
-          index: "05",
-          eyebrow: "Going deeper",
           heading: "Advanced moves.",
           content: (
             <>
               <p>
-                Once the basics are automatic, these techniques unlock output quality most people never see.
+                Once the basics are automatic, these techniques unlock output
+                quality most people never see.
               </p>
               <GuideList
                 items={[
                   {
                     term: "Ask it to think out loud",
-                    desc: "\"Before you respond, list your assumptions.\" The model often hides reasoning. Make it visible. You will catch the wrong ones before they ship.",
+                    desc: '"Before you respond, list your assumptions." The model often hides reasoning. Make it visible. You will catch the wrong ones before they ship.',
                   },
                   {
                     term: "Steelman the opposite",
-                    desc: "\"What is the strongest argument against this approach?\" Use AI to pressure-test your thinking before a meeting where you cannot afford to be wrong.",
+                    desc: '"What is the strongest argument against this approach?" Use AI to pressure-test your thinking before a meeting where you cannot afford to be wrong.',
                   },
                   {
                     term: "Persona interviews",
-                    desc: "\"You are a skeptical CFO reviewing this business case. Ask me the three hardest questions.\" Simulate the reaction before the real room gets in.",
+                    desc: '"You are a skeptical CFO reviewing this business case. Ask me the three hardest questions." Simulate the reaction before the real room gets in.',
                   },
                   {
                     term: "Iterative critique",
-                    desc: "\"Here is the output. Here is what I do not like about it. Revise with these specific changes.\" The conversation IS the prompt. Each turn is a refinement.",
+                    desc: '"Here is the output. Here is what I do not like about it. Revise with these specific changes." The conversation IS the prompt. Each turn is a refinement.',
                   },
                   {
                     term: "Constraint stacking",
@@ -183,7 +184,8 @@ export default function PromptGuide() {
                 ]}
               />
               <GuidePullQuote attribution="The loop that matters">
-                Write a brief. Read the output. Describe what is wrong in one sentence. Rerun. Three turns in, you have a draft worth keeping.
+                Write a brief. Read the output. Describe what is wrong in one
+                sentence. Rerun. Three turns in, you have a draft worth keeping.
               </GuidePullQuote>
             </>
           ),

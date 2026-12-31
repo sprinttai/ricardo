@@ -1,129 +1,56 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { SiteStrip } from "./sprintt/SiteStrip";
+import { YearTrack } from "./sprintt/YearTrack";
 
-import { motion } from "framer-motion";
-
-const services = [
-  {
-    title: "AI Strategy",
-    desc: "Where AI creates real leverage in your product and team, and a plan to capture it. No vision deck theater.",
-  },
-  {
-    title: "Product Operating Models",
-    desc: "The processes, frameworks, and data spine that turn a group of PMs into a high-performing product org.",
-  },
-  {
-    title: "Embedded Consulting",
-    desc: "Hands on keyboard alongside your team to define, build, and ship. Accountable for outcomes, not decks.",
-  },
-];
+const link =
+  "font-medium underline underline-offset-4 hover:decoration-2 text-background";
 
 export function SprinttSection() {
   return (
     <section
-      aria-label="Sprintt"
-      className="px-6 md:px-8 py-28 md:py-36 border-t border-border"
+      id="sprintt"
+      data-nav="dark"
+      className="bg-foreground text-background scroll-mt-0"
     >
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
-        >
-          <div>
-            <p className="text-[11px] font-mono tracking-[0.24em] uppercase text-muted mb-4">
-              §05 · Consulting
-            </p>
-            <h2 className="font-serif italic text-5xl md:text-6xl tracking-tight text-foreground">
-              Work with me, formally.
-            </h2>
-          </div>
+      <div className="mx-auto max-w-5xl px-8 py-24 md:py-32">
+        <Image
+          src="/brand/logos/svg/White logo - no background.svg"
+          alt="Sprintt"
+          width={140}
+          height={37}
+          unoptimized
+          className="h-9 w-auto"
+        />
+        <h2 className="mt-8 max-w-3xl text-4xl leading-none font-semibold tracking-tighter md:text-6xl">
+          My AI consulting firm. Here is one client&apos;s year.
+        </h2>
+        <p className="mt-6 max-w-xl text-lg leading-snug text-white/75">
+          A GovTech software company, name confidential. I worked with each team
+          in turn: product, design, testing, then training.
+        </p>
+
+        <div className="mt-14 md:mt-16">
+          <YearTrack />
+        </div>
+        <p className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+          <Link href="/work/govtech-delivery" className={link}>
+            Read the full case study
+          </Link>
           <a
             href="https://sprintt.ai"
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 px-5 py-3 bg-foreground text-background text-sm rounded-lg hover:bg-accent transition-colors"
+            className={link}
           >
             Visit Sprintt
-            <span
-              aria-hidden
-              className="transition-transform group-hover:translate-x-0.5"
-            >
-              ↗
-            </span>
           </a>
-        </motion.div>
+        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="md:col-span-5 space-y-6"
-          >
-            <img
-              src="/brand/logos/svg/Black logo - no background.svg"
-              alt="Sprintt"
-              className="h-7 w-auto"
-            />
-            <p className="text-foreground text-xl md:text-2xl font-serif leading-snug">
-              Sprintt is my AI consulting firm. Small engagements, senior
-              craft, real outcomes.
-            </p>
-            <p className="text-muted leading-relaxed text-sm md:text-base max-w-md">
-              I partner with product leaders and founders who need AI work
-              done right the first time. Strategy that lands, operating
-              models that hold, code that ships.
-            </p>
-            <div className="flex flex-wrap gap-2 pt-2">
-              {["Anthropic", "OpenAI", "Google Vertex", "Snowflake", "Pinecone"].map(
-                (t) => (
-                  <span
-                    key={t}
-                    className="text-[11px] font-mono tracking-wide text-muted border border-border rounded-md px-2 py-0.5"
-                  >
-                    {t}
-                  </span>
-                )
-              )}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.18 }}
-            className="md:col-span-7 grid grid-cols-1 gap-4"
-          >
-            {services.map((s, i) => (
-              <div
-                key={s.title}
-                className="group flex gap-6 p-6 md:p-7 bg-surface rounded-xl border border-border hover:border-foreground/30 transition-colors"
-              >
-                <span className="text-[11px] font-mono text-muted tracking-widest pt-1">
-                  0{i + 1}
-                </span>
-                <div className="flex-1">
-                  <p className="text-base font-semibold text-foreground mb-2">
-                    {s.title}
-                  </p>
-                  <p className="text-sm text-muted leading-relaxed">
-                    {s.desc}
-                  </p>
-                </div>
-                <span
-                  aria-hidden
-                  className="text-muted self-start pt-1 transition-transform group-hover:translate-x-0.5"
-                >
-                  →
-                </span>
-              </div>
-            ))}
-          </motion.div>
-        </div>
+        <h3 className="mt-24 mb-8 text-2xl font-semibold tracking-tight md:mt-28 md:text-3xl">
+          Sprintt builds websites too. These four are live.
+        </h3>
+        <SiteStrip />
       </div>
     </section>
   );

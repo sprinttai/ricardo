@@ -1,16 +1,10 @@
-import { renderGuideOg, ogSize, ogContentType } from "@/lib/og";
+import { ogContentType, ogSize, renderGuideOg } from "@/lib/og";
 import { getResource } from "@/lib/resources";
 
 export const size = ogSize;
 export const contentType = ogContentType;
 export const alt = "The Product Builder";
 
-export default async function Image() {
-  const r = getResource("product-builder")!;
-  return renderGuideOg({
-    title: r.title,
-    tag: r.tag,
-    readingTime: r.readingTime,
-    featured: true,
-  });
+export default function Image() {
+  return renderGuideOg(getResource("product-builder")!);
 }

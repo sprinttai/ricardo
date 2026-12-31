@@ -3,142 +3,68 @@ import { ImageResponse } from "next/og";
 export const ogSize = { width: 1200, height: 630 };
 export const ogContentType = "image/png";
 
-interface GuideOgParams {
+interface OgParams {
   title: string;
-  tag: string;
-  readingTime: number;
-  featured?: boolean;
+  subtitle: string;
+  footer: string;
 }
 
-export function renderGuideOg({
-  title,
-  tag,
-  readingTime,
-  featured,
-}: GuideOgParams) {
+/** Link preview for guides: big type, with the site's double chevron. */
+export function renderOg({ title, subtitle, footer }: OgParams) {
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px 72px",
-          background: "#FAFAFA",
-          color: "#09090B",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            fontSize: "18px",
-            color: "#71717A",
-            letterSpacing: "4px",
-            textTransform: "uppercase",
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "14px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "44px",
-                height: "44px",
-                background: "#09090B",
-                color: "#FAFAFA",
-                borderRadius: "8px",
-                fontSize: "16px",
-                fontWeight: 700,
-                letterSpacing: 0,
-              }}
-            >
-              RR
-            </div>
-            <div style={{ display: "flex", letterSpacing: "4px" }}>Ricardo Ramirez</div>
-          </div>
-          <div style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-            <div
-              style={{
-                display: "flex",
-                padding: "8px 16px",
-                border: "1px solid #D4D4D8",
-                borderRadius: "8px",
-                fontSize: "16px",
-                letterSpacing: "3px",
-              }}
-            >
-              {tag}
-            </div>
-            {featured && (
-              <div
-                style={{
-                  display: "flex",
-                  padding: "8px 16px",
-                  background: "#09090B",
-                  color: "#FAFAFA",
-                  borderRadius: "8px",
-                  fontSize: "16px",
-                  letterSpacing: "3px",
-                }}
-              >
-                Featured
-              </div>
-            )}
-          </div>
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        padding: "64px 72px",
+        background: "#09090B",
+        color: "#FAFAFA",
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <div style={{ display: "flex", fontSize: "32px", fontWeight: 600 }}>
+          Ricardo Ramirez
         </div>
-
+        <svg viewBox="0 0 109.4 100" width="70" height="64" fill="#FAFAFA">
+          <path d="M0 0h36.4l30.3 50-30.3 50H0l30.3-50z" />
+          <path d="M42.4 0h36.4l30.3 50-30.3 50H42.4l30.3-50z" />
+        </svg>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
-            gap: "20px",
+            fontSize: title.length > 24 ? "92px" : "120px",
+            lineHeight: 1,
+            letterSpacing: "-4px",
+            fontWeight: 600,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              fontSize: title.length > 32 ? "88px" : "116px",
-              lineHeight: 1,
-              letterSpacing: "-3px",
-              fontWeight: 600,
-              maxWidth: "1060px",
-            }}
-          >
-            {title}.
-          </div>
+          {title}
         </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            fontSize: "18px",
-            color: "#71717A",
-            letterSpacing: "3px",
-            textTransform: "uppercase",
-            borderTop: "1px solid #E4E4E7",
-            paddingTop: "24px",
-          }}
-        >
-          <div style={{ display: "flex" }}>ricardobuilds.com</div>
-          <div style={{ display: "flex" }}>
-            {readingTime} min read · Writing by RR
-          </div>
+        <div style={{ display: "flex", fontSize: "36px", color: "#A1A1AA" }}>
+          {subtitle}
         </div>
       </div>
-    ),
-    { ...ogSize },
+      <div style={{ display: "flex", fontSize: "26px", color: "#A1A1AA" }}>
+        {footer}
+      </div>
+    </div>,
+    ogSize
   );
+}
+
+export function renderGuideOg(guide: {
+  title: string;
+  subtitle: string;
+  readingTime: number;
+}) {
+  return renderOg({
+    title: guide.title,
+    subtitle: guide.subtitle,
+    footer: `ricardobuilds.com, ${guide.readingTime} minute read`,
+  });
 }

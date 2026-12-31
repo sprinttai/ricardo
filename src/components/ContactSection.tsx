@@ -1,209 +1,145 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
 
-const projectTypes = ["AI Strategy", "Product Ops", "Embedded Build", "Advisory", "Other"];
+const field =
+  "w-full rounded-lg border border-muted bg-white px-4 py-3 text-base text-foreground placeholder:text-muted";
+const topics = [
+  "AI Strategy",
+  "Product Ops",
+  "Embedded Build",
+  "Advisory",
+  "Other",
+];
+const fallbackError =
+  "Your message did not send. Try again, or reach me on LinkedIn.";
 
 export function ContactSection() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
-  const [projectType, setProjectType] = useState<string>("AI Strategy");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("sending");
-    setError("");
-
     const form = e.currentTarget;
-    const data = {
-      name: (form.elements.namedItem("name") as HTMLInputElement).value,
-      email: (form.elements.namedItem("email") as HTMLInputElement).value,
-      message: `[${projectType}] ${
-        (form.elements.namedItem("message") as HTMLTextAreaElement).value
-      }`,
-    };
+    setStatus("sending");
+    const { topic, message, ...sender } = Object.fromEntries(
+      new FormData(form)
+    );
 
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-
-    if (res.ok) {
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...sender,
+          message: `[${topic}] ${message}`,
+        }),
+      });
+      if (!res.ok) {
+        const json = await res.json().catch(() => null);
+        throw new Error(json?.error);
+      }
       setStatus("success");
       form.reset();
-    } else {
-      const json = await res.json().catch(() => ({}));
-      setError(json.error ?? "Something went wrong. Please try again.");
+    } catch (err) {
+      const message =
+        err instanceof Error && !(err instanceof TypeError) ? err.message : "";
+      setError(message || fallbackError);
       setStatus("error");
     }
   }
 
   return (
-    <section
-      id="contact"
-      className="px-6 md:px-8 py-28 md:py-36 border-t border-border"
-    >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="md:col-span-5 space-y-8"
-        >
-          <div>
-            <p className="text-[11px] font-mono tracking-[0.24em] uppercase text-muted mb-4">
-              §07 · Contact
-            </p>
-            <h2 className="font-serif italic text-5xl md:text-6xl leading-[1.05] tracking-tight text-foreground">
-              Got a problem <br />
-              worth solving?
-            </h2>
-          </div>
-          <p className="text-muted leading-relaxed text-base md:text-lg max-w-md">
-            Whether you need a product leader, an AI strategy, or just want
-            to pressure-test an idea, reach out. I read every message and
-            reply within 48 hours.
+    <section id="contact" className="border-border border-t">
+      <div className="mx-auto grid max-w-5xl gap-12 px-8 py-24 md:grid-cols-2 md:gap-16 md:py-32">
+        <div>
+          <h2 className="text-foreground text-5xl leading-none font-semibold tracking-tighter md:text-6xl">
+            Got a problem worth solving?
+          </h2>
+          <p className="text-muted mt-6 max-w-sm text-lg leading-relaxed">
+            Whether you need a product leader, an AI strategy, or just want to
+            pressure-test an idea, reach out. I read every message and reply
+            within 48 hours.
           </p>
-          <dl className="space-y-4 pt-4 border-t border-border">
-            <div className="grid grid-cols-3 gap-4">
-              <dt className="text-[11px] font-mono tracking-[0.2em] uppercase text-muted">
-                Email
-              </dt>
-              <dd className="col-span-2 text-sm text-foreground">
-                <a
-                  className="hover:text-accent underline underline-offset-4 decoration-border"
-                  href="mailto:ricardo@sprintt.ai"
-                >
-                  ricardo@sprintt.ai
-                </a>
-              </dd>
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-              <dt className="text-[11px] font-mono tracking-[0.2em] uppercase text-muted">
-                Linked
-              </dt>
-              <dd className="col-span-2 text-sm text-foreground">
-                <a
-                  className="hover:text-accent underline underline-offset-4 decoration-border"
-                  href="https://www.linkedin.com/in/rdr7"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  linkedin.com/in/rdr7
-                </a>
-              </dd>
-            </div>
-            <div className="grid grid-cols-3 gap-4">
-              <dt className="text-[11px] font-mono tracking-[0.2em] uppercase text-muted">
-                Based
-              </dt>
-              <dd className="col-span-2 text-sm text-foreground">
-                Freeport, FL · Remote worldwide
-              </dd>
-            </div>
-          </dl>
-        </motion.div>
+          <a
+            href="mailto:ricardo@sprintt.ai"
+            className="text-foreground mt-6 block w-fit font-medium underline underline-offset-4 hover:decoration-2"
+          >
+            ricardo@sprintt.ai
+          </a>
+          <a
+            href="https://www.linkedin.com/in/rdr7"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground mt-3 inline-block font-medium underline underline-offset-4 hover:decoration-2"
+          >
+            Message me on LinkedIn
+          </a>
+        </div>
 
-        <motion.form
-          onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, ease: "easeOut", delay: 0.1 }}
-          className="md:col-span-7 bg-surface border border-border rounded-2xl p-6 md:p-8 flex flex-col gap-5"
-        >
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <p className="text-[11px] font-mono tracking-[0.2em] uppercase text-muted mb-3">
-              Engagement type
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {projectTypes.map((t) => (
-                <button
-                  type="button"
-                  key={t}
-                  onClick={() => setProjectType(t)}
-                  aria-pressed={projectType === t}
-                  className={`text-xs px-3 py-1.5 rounded-md border transition-colors ${
-                    projectType === t
-                      ? "bg-foreground text-background border-foreground"
-                      : "bg-background text-muted border-border hover:border-foreground/30"
-                  }`}
-                >
-                  {t}
-                </button>
+            <label htmlFor="name" className="mb-2 block text-sm font-medium">
+              Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              className={field}
+            />
+          </div>
+          <div>
+            <label htmlFor="email" className="mb-2 block text-sm font-medium">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              className={field}
+            />
+          </div>
+          <div>
+            <label htmlFor="topic" className="mb-2 block text-sm font-medium">
+              What do you need?
+            </label>
+            <select id="topic" name="topic" className={field}>
+              {topics.map((t) => (
+                <option key={t}>{t}</option>
               ))}
-            </div>
+            </select>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label className="flex flex-col gap-2">
-              <span className="text-[11px] font-mono text-muted tracking-[0.2em] uppercase">
-                Name
-              </span>
-              <input
-                name="name"
-                type="text"
-                required
-                placeholder="Your name"
-                className="px-4 py-3 bg-background border border-border rounded-lg text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-foreground/40 transition-colors"
-              />
-            </label>
-            <label className="flex flex-col gap-2">
-              <span className="text-[11px] font-mono text-muted tracking-[0.2em] uppercase">
-                Email
-              </span>
-              <input
-                name="email"
-                type="email"
-                required
-                placeholder="you@company.com"
-                className="px-4 py-3 bg-background border border-border rounded-lg text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-foreground/40 transition-colors"
-              />
-            </label>
-          </div>
-
-          <label className="flex flex-col gap-2">
-            <span className="text-[11px] font-mono text-muted tracking-[0.2em] uppercase">
+          <div>
+            <label htmlFor="message" className="mb-2 block text-sm font-medium">
               What are you working on?
-            </span>
+            </label>
             <textarea
+              id="message"
               name="message"
               required
               rows={5}
-              placeholder="A paragraph is plenty. I will reply with questions."
-              className="px-4 py-3 bg-background border border-border rounded-lg text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-foreground/40 transition-colors resize-none"
+              className={field}
             />
-          </label>
-
-          <div className="flex flex-wrap items-center gap-4 pt-1">
-            <button
-              type="submit"
-              disabled={status === "sending"}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background text-sm font-medium rounded-lg hover:bg-accent transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-            >
-              {status === "sending" ? "Sending..." : "Send message"}
-              {status !== "sending" && <span aria-hidden>→</span>}
-            </button>
-            {status === "success" && (
-              <p className="text-sm text-muted">
-                Message sent. I will be in touch.
-              </p>
-            )}
-            {status === "error" && (
-              <p className="text-sm text-red-600">{error}</p>
-            )}
-            {status === "idle" && (
-              <p className="text-xs text-muted">
-                Usually reply within 48 hours.
-              </p>
-            )}
           </div>
-        </motion.form>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="bg-foreground text-background hover:bg-foreground/80 rounded-lg px-8 py-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {status === "sending" ? "Sending..." : "Send message"}
+          </button>
+          <p role="status" className="text-foreground text-sm empty:hidden">
+            {status === "success" && "Message sent. I will reply by email."}
+            {status === "error" && error}
+          </p>
+        </form>
       </div>
     </section>
   );

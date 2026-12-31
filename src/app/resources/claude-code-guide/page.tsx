@@ -34,30 +34,38 @@ export default function ClaudeCodeGuide() {
       sections={[
         {
           id: "works",
-          index: "01",
-          eyebrow: "Mental model",
           heading: "How it actually works.",
           content: (
             <>
               <p>
-                Most AI tools are completion engines wrapped in a chat UI. Claude Code is closer to a pair programmer. When you open a session, it reads your project structure, understands the relationships between files, and reasons about changes in terms of the whole codebase.
+                Most AI tools are completion engines wrapped in a chat UI.
+                Claude Code is closer to a pair programmer. When you open a
+                session, it reads your project structure, understands the
+                relationships between files, and reasons about changes in terms
+                of the whole codebase.
               </p>
               <p>
-                Underneath, it is a large language model running as an agent, which means it takes sequences of actions, observes results, and adjusts. It does not just generate code. It reads a file, understands it, edits it, runs the tests, reads the failure, and tries again.
+                Underneath, it is a large language model running as an agent,
+                which means it takes sequences of actions, observes results, and
+                adjusts. It does not just generate code. It reads a file,
+                understands it, edits it, runs the tests, reads the failure, and
+                tries again.
               </p>
               <GuidePullQuote>
-                Snippet tools see the function. Agent tools see the system. That distinction is where most of the value lives.
+                Snippet tools see the function. Agent tools see the system. That
+                distinction is where most of the value lives.
               </GuidePullQuote>
               <p>
-                This matters because most bugs are not local problems. They are systemic ones. A tool that can only see the selection you highlighted cannot catch the architectural mistake three layers up. Claude Code can.
+                This matters because most bugs are not local problems. They are
+                systemic ones. A tool that can only see the selection you
+                highlighted cannot catch the architectural mistake three layers
+                up. Claude Code can.
               </p>
             </>
           ),
         },
         {
           id: "capabilities",
-          index: "02",
-          eyebrow: "The surface",
           heading: "Key capabilities.",
           content: (
             <>
@@ -94,13 +102,14 @@ export default function ClaudeCodeGuide() {
         },
         {
           id: "permissions",
-          index: "03",
-          eyebrow: "Autonomy dial",
           heading: "The permission model.",
           content: (
             <>
               <p>
-                Claude Code asks for permission before actions it cannot reverse. File edits, shell commands, network requests, and destructive git operations all go through approval flows. You tune the dial per task.
+                Claude Code asks for permission before actions it cannot
+                reverse. File edits, shell commands, network requests, and
+                destructive git operations all go through approval flows. You
+                tune the dial per task.
               </p>
               <GuideList
                 items={[
@@ -120,7 +129,10 @@ export default function ClaudeCodeGuide() {
               />
               <GuideCallout kind="watch" title="Rule I never break">
                 <p>
-                  Never let the agent push, force-push, or reset branches on your behalf without explicit confirmation. Local, reversible actions are cheap to approve. Remote, destructive actions earn a review.
+                  Never let the agent push, force-push, or reset branches on
+                  your behalf without explicit confirmation. Local, reversible
+                  actions are cheap to approve. Remote, destructive actions earn
+                  a review.
                 </p>
               </GuideCallout>
             </>
@@ -128,8 +140,6 @@ export default function ClaudeCodeGuide() {
         },
         {
           id: "leverage",
-          index: "04",
-          eyebrow: "Getting more, faster",
           heading: "Getting the most out of it.",
           content: (
             <>
@@ -141,7 +151,7 @@ export default function ClaudeCodeGuide() {
                   },
                   {
                     term: "Give feedback explicitly",
-                    desc: "\"Do not do X. Do Y instead.\" Teaches it for the rest of the session, and memory can carry it forward. The correction is the investment.",
+                    desc: '"Do not do X. Do Y instead." Teaches it for the rest of the session, and memory can carry it forward. The correction is the investment.',
                   },
                   {
                     term: "Use agents for parallel work",
@@ -162,13 +172,13 @@ export default function ClaudeCodeGuide() {
         },
         {
           id: "patterns",
-          index: "05",
-          eyebrow: "Repeatable leverage",
           heading: "Advanced patterns.",
           content: (
             <>
               <p>
-                Once the basics are fluent, the tool compounds through plugins, skills, and agents. Three shapes of extension worth building early:
+                Once the basics are fluent, the tool compounds through plugins,
+                skills, and agents. Three shapes of extension worth building
+                early:
               </p>
               <GuideList
                 items={[
@@ -205,13 +215,12 @@ Steps:
         },
         {
           id: "not",
-          index: "06",
-          eyebrow: "The other side",
           heading: "When not to use it.",
           content: (
             <>
               <p>
-                Claude Code is a great default. It is not the right tool for every situation. Four cases where I reach for something else:
+                Claude Code is a great default. It is not the right tool for
+                every situation. Four cases where I reach for something else:
               </p>
               <GuideList
                 items={[
@@ -234,7 +243,8 @@ Steps:
                 ]}
               />
               <GuidePullQuote attribution="The boring meta-rule">
-                Fast does not mean right. Read the code. Test the change. Own the outcome.
+                Fast does not mean right. Read the code. Test the change. Own
+                the outcome.
               </GuidePullQuote>
             </>
           ),

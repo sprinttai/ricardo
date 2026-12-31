@@ -33,35 +33,43 @@ export default function DataGovernanceGuide() {
       sections={[
         {
           id: "why",
-          index: "01",
-          eyebrow: "The shift",
           heading: "Why this matters now.",
           content: (
             <>
               <p>
-                In the pre-AI stack, data quality failures looked like dashboards with obvious errors. A number looked wrong. Someone flagged it. You traced it back. Painful, but contained.
+                In the pre-AI stack, data quality failures looked like
+                dashboards with obvious errors. A number looked wrong. Someone
+                flagged it. You traced it back. Painful, but contained.
               </p>
               <p>
-                In an AI-native stack, the same bad data does not produce visible errors. It produces a clean, synthesized, confident answer that sounds right. The LLM smooths the edges. Nobody questions the output because the output sounds correct. You ship based on it, and find out later, sometimes much later, that it was wrong.
+                In an AI-native stack, the same bad data does not produce
+                visible errors. It produces a clean, synthesized, confident
+                answer that sounds right. The LLM smooths the edges. Nobody
+                questions the output because the output sounds correct. You ship
+                based on it, and find out later, sometimes much later, that it
+                was wrong.
               </p>
               <GuidePullQuote>
-                Bad data used to produce bad reports. Now it produces bad decisions that look like good ones.
+                Bad data used to produce bad reports. Now it produces bad
+                decisions that look like good ones.
               </GuidePullQuote>
               <p>
-                That shift is why governance stopped being a compliance exercise and became a product concern. If you are a PM, this is yours to hold.
+                That shift is why governance stopped being a compliance exercise
+                and became a product concern. If you are a PM, this is yours to
+                hold.
               </p>
             </>
           ),
         },
         {
           id: "framework",
-          index: "02",
-          eyebrow: "The five pillars",
           heading: "A framework that survives contact.",
           content: (
             <>
               <p>
-                Every governance program I have shipped in the last three years reduces to these five pillars. Skip one, and you will rediscover why it was there.
+                Every governance program I have shipped in the last three years
+                reduces to these five pillars. Skip one, and you will rediscover
+                why it was there.
               </p>
               <GuideList
                 items={[
@@ -92,13 +100,13 @@ export default function DataGovernanceGuide() {
         },
         {
           id: "mvp",
-          index: "03",
-          eyebrow: "For small teams",
           heading: "Minimum viable governance.",
           content: (
             <>
               <p>
-                Seed stage. Series A. Fifteen-person product team. You do not need a governance committee. You need these four things, shipped:
+                Seed stage. Series A. Fifteen-person product team. You do not
+                need a governance committee. You need these four things,
+                shipped:
               </p>
               <GuideList
                 items={[
@@ -122,7 +130,9 @@ export default function DataGovernanceGuide() {
               />
               <GuideCallout kind="tip" title="The rule of one">
                 <p>
-                  You do not have to govern everything. You have to govern one dataset fully before you govern the next. One, done right, is worth ten half-governed ones.
+                  You do not have to govern everything. You have to govern one
+                  dataset fully before you govern the next. One, done right, is
+                  worth ten half-governed ones.
                 </p>
               </GuideCallout>
             </>
@@ -130,13 +140,12 @@ export default function DataGovernanceGuide() {
         },
         {
           id: "flags",
-          index: "04",
-          eyebrow: "Diagnostic",
           heading: "Red flags to take seriously.",
           content: (
             <>
               <p>
-                Five signals a team is about to learn governance the expensive way:
+                Five signals a team is about to learn governance the expensive
+                way:
               </p>
               <GuideList
                 items={[
@@ -145,7 +154,7 @@ export default function DataGovernanceGuide() {
                     desc: "Not a debate. A symptom. You have two definitions and no arbiter. Fix the definition before fixing anyone's math.",
                   },
                   {
-                    term: "The question \"where does this come from\" takes more than an hour",
+                    term: 'The question "where does this come from" takes more than an hour',
                     desc: "Lineage problem. You are one turnover away from a dataset nobody understands and everybody depends on.",
                   },
                   {
@@ -167,13 +176,12 @@ export default function DataGovernanceGuide() {
         },
         {
           id: "ship",
-          index: "05",
-          eyebrow: "Practical",
           heading: "How to start, this quarter.",
           content: (
             <>
               <p>
-                Do not spin up a governance program. Ship four things in order. Each takes about two weeks. None require new headcount.
+                Do not spin up a governance program. Ship four things in order.
+                Each takes about two weeks. None require new headcount.
               </p>
               <GuideList
                 items={[
@@ -196,7 +204,8 @@ export default function DataGovernanceGuide() {
                 ]}
               />
               <GuidePullQuote attribution="If you remember one thing">
-                Governance is a product, not a policy. Ship it the way you ship anything else: one clear outcome at a time.
+                Governance is a product, not a policy. Ship it the way you ship
+                anything else: one clear outcome at a time.
               </GuidePullQuote>
             </>
           ),

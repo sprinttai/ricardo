@@ -1,4 +1,4 @@
-export type Resource = {
+export interface Resource {
   slug: string;
   title: string;
   subtitle: string;
@@ -10,7 +10,7 @@ export type Resource = {
   updated?: string;
   takeaways: string[];
   related: string[];
-};
+}
 
 export const resources: Resource[] = [
   {
@@ -47,7 +47,11 @@ export const resources: Resource[] = [
       "Iterate. AI is a conversation, not a vending machine.",
       "Constraints are instructions, not restrictions.",
     ],
-    related: ["product-builder", "claude-code-getting-started", "data-governance"],
+    related: [
+      "product-builder",
+      "claude-code-getting-started",
+      "data-governance",
+    ],
   },
   {
     slug: "data-governance",
@@ -119,7 +123,11 @@ export const resources: Resource[] = [
       "Distribute by GitHub. Updates require cache clears.",
       "Agents and skills are namespaced by plugin name.",
     ],
-    related: ["claude-skills", "claude-code-guide", "claude-code-getting-started"],
+    related: [
+      "claude-skills",
+      "claude-code-guide",
+      "claude-code-getting-started",
+    ],
   },
   {
     slug: "claude-skills",
@@ -137,7 +145,11 @@ export const resources: Resource[] = [
       "Skills stack for consistency across sessions.",
       "Use skills for procedure. Use agents for judgment.",
     ],
-    related: ["claude-plugins", "claude-code-guide", "claude-code-getting-started"],
+    related: [
+      "claude-plugins",
+      "claude-code-guide",
+      "claude-code-getting-started",
+    ],
   },
 ];
 
@@ -159,5 +171,6 @@ export function formatPublished(iso: string): string {
     month: "short",
     day: "numeric",
     year: "numeric",
+    timeZone: "UTC",
   });
 }

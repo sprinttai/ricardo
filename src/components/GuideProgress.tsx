@@ -1,35 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { motion, useScroll } from "framer-motion";
 
+/** How far through the guide you are, along the top edge of the screen. */
 export function GuideProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    function update() {
-      const el = document.documentElement;
-      const total = el.scrollHeight - el.clientHeight;
-      const pct = total > 0 ? Math.min(100, (el.scrollTop / total) * 100) : 0;
-      setProgress(pct);
-    }
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
+  const { scrollYProgress } = useScroll();
 
   return (
-    <div
+    <motion.div
       aria-hidden
-      className="fixed top-16 left-0 right-0 z-40 h-px bg-border"
-    >
-      <div
-        className="h-full bg-foreground transition-[width] duration-75 ease-linear"
-        style={{ width: `${progress}%` }}
-      />
-    </div>
+      style={{ scaleX: scrollYProgress }}
+      className="bg-foreground fixed inset-x-0 top-0 z-60 h-1 origin-left"
+    />
   );
 }

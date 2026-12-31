@@ -1,29 +1,24 @@
-import { NavBar } from "@/components/NavBar";
-import { HeroSection } from "@/components/HeroSection";
-import { Masthead } from "@/components/Masthead";
-import { WorkSection } from "@/components/WorkSection";
-import { Philosophy } from "@/components/Philosophy";
-import { HowIWork } from "@/components/HowIWork";
 import { AboutSection } from "@/components/AboutSection";
-import { SprinttSection } from "@/components/SprinttSection";
-import { ResourcesTeaser } from "@/components/ResourcesTeaser";
+import { ChastenSection } from "@/components/chasten/ChastenSection";
 import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
+import { DemoSection } from "@/components/DemoSection";
+import { HeroSection } from "@/components/HeroSection";
+import { PageShell } from "@/components/PageShell";
+import { ResourcesTeaser } from "@/components/ResourcesTeaser";
+import { SprinttSection } from "@/components/SprinttSection";
+import { WorkSection } from "@/components/WorkSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-background">
-      <NavBar />
+    <PageShell>
       <HeroSection />
-      <Masthead />
-      <WorkSection />
-      <Philosophy />
-      <HowIWork />
-      <AboutSection />
       <SprinttSection />
+      <WorkSection />
+      <DemoSection />
+      <ChastenSection />
+      <AboutSection />
       <ResourcesTeaser />
       <ContactSection />
-      <Footer />
-    </main>
+    </PageShell>
   );
 }

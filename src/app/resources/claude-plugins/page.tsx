@@ -34,32 +34,36 @@ export default function ClaudePluginsGuide() {
       sections={[
         {
           id: "what",
-          index: "01",
-          eyebrow: "The essence",
           heading: "What a plugin is.",
           content: (
             <>
               <p>
-                A plugin is a directory containing some combination of skills, agents, and hooks, with a minimal manifest at the root. Claude Code auto-discovers everything at the plugin root. You do not declare what is inside, the tool finds it.
+                A plugin is a directory containing some combination of skills,
+                agents, and hooks, with a minimal manifest at the root. Claude
+                Code auto-discovers everything at the plugin root. You do not
+                declare what is inside, the tool finds it.
               </p>
               <GuidePullQuote>
-                Conventions over configuration. If you are editing plugin.json to list your skills, you are fighting the tool.
+                Conventions over configuration. If you are editing plugin.json
+                to list your skills, you are fighting the tool.
               </GuidePullQuote>
               <p>
-                That model is why good plugins stay small. One plugin per concern, composed together in a project, rather than one monolith that tries to own everything.
+                That model is why good plugins stay small. One plugin per
+                concern, composed together in a project, rather than one
+                monolith that tries to own everything.
               </p>
             </>
           ),
         },
         {
           id: "structure",
-          index: "02",
-          eyebrow: "Layout",
           heading: "Directory structure.",
           content: (
             <>
               <p>
-                The canonical shape. Skills, agents, and hooks live at the plugin root, not in nested folders. This is the most common place people trip.
+                The canonical shape. Skills, agents, and hooks live at the
+                plugin root, not in nested folders. This is the most common
+                place people trip.
               </p>
               <GuideCodeBlock
                 label="my-plugin/"
@@ -75,7 +79,9 @@ export default function ClaudePluginsGuide() {
               />
               <GuideCallout kind="watch" title="Where people get stuck">
                 <p>
-                  Skills in <code>plugin/src/skills/</code> do not get discovered. They must live at <code>plugin/skills/</code>. Same for agents and hooks. Auto-discovery only scans the root.
+                  Skills in <code>plugin/src/skills/</code> do not get
+                  discovered. They must live at <code>plugin/skills/</code>.
+                  Same for agents and hooks. Auto-discovery only scans the root.
                 </p>
               </GuideCallout>
             </>
@@ -83,13 +89,12 @@ export default function ClaudePluginsGuide() {
         },
         {
           id: "manifest",
-          index: "03",
-          eyebrow: "The manifest",
           heading: "plugin.json, kept minimal.",
           content: (
             <>
               <p>
-                Keep this file boring. The more you add, the more you fight auto-discovery.
+                Keep this file boring. The more you add, the more you fight
+                auto-discovery.
               </p>
               <GuideCodeBlock
                 label="plugin.json"
@@ -102,15 +107,17 @@ export default function ClaudePluginsGuide() {
 }`}
               />
               <p>
-                Do not add a skills array. Do not add an agents array. Auto-discovery handles registration. Declaring explicitly conflicts with discovery and causes skills to silently fail to load. This is the top-reported plugin bug, and it is almost always a manifest that is trying to do too much.
+                Do not add a skills array. Do not add an agents array.
+                Auto-discovery handles registration. Declaring explicitly
+                conflicts with discovery and causes skills to silently fail to
+                load. This is the top-reported plugin bug, and it is almost
+                always a manifest that is trying to do too much.
               </p>
             </>
           ),
         },
         {
           id: "install",
-          index: "04",
-          eyebrow: "Distribution",
           heading: "Installation and sharing.",
           content: (
             <>
@@ -139,8 +146,6 @@ export default function ClaudePluginsGuide() {
         },
         {
           id: "issues",
-          index: "05",
-          eyebrow: "When things break",
           heading: "Common issues.",
           content: (
             <>
@@ -169,13 +174,12 @@ export default function ClaudePluginsGuide() {
         },
         {
           id: "steal",
-          index: "06",
-          eyebrow: "Worth building",
           heading: "Plugins worth stealing.",
           content: (
             <>
               <p>
-                Patterns I have shipped across client projects that are worth starting from:
+                Patterns I have shipped across client projects that are worth
+                starting from:
               </p>
               <GuideList
                 items={[
@@ -185,7 +189,7 @@ export default function ClaudePluginsGuide() {
                   },
                   {
                     term: "A brand plugin",
-                    desc: "Hooks that load your design tokens. A skill that scaffolds a new component in your house style. Saves the \"does this look right\" back-and-forth.",
+                    desc: 'Hooks that load your design tokens. A skill that scaffolds a new component in your house style. Saves the "does this look right" back-and-forth.',
                   },
                   {
                     term: "A compliance plugin",

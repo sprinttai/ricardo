@@ -2,181 +2,105 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { Chev } from "@/components/Chev";
+import { career, scale, type Role } from "@/lib/career";
+import { getCaseStudy } from "@/lib/case-studies";
+import { cn } from "@/lib/utils";
 
-type Card = {
-  id: string;
-  href: string;
-  index: string;
-  year: string;
-  role: string;
-  company: string;
-  title: string;
-  description: string;
-  metric: { value: string; label: string };
-  tags: string[];
-};
+const columns = "lg:grid lg:grid-cols-[14rem_1fr_19rem] lg:gap-10";
 
-const cards: Card[] = [
-  {
-    id: "govtech-ai",
-    href: "/work/govtech-ai",
-    index: "01",
-    year: "2025",
-    role: "Lead AI Consultant",
-    company: "Confidential · via Sprintt",
-    title: "Government, Simplified.",
-    description:
-      "Replaced exhausting multi-page intake forms with an accessible, AI-guided conversation for a GovTech platform.",
-    metric: { value: "91%", label: "intake completion, up from 61%" },
-    tags: ["GovTech", "AI Agent", "Accessibility"],
-  },
-  {
-    id: "cloudbees",
-    href: "/work/cloudbees",
-    index: "02",
-    year: "2025",
-    role: "Senior Product Operations",
-    company: "CloudBees",
-    title: "Talk to Your Data.",
-    description:
-      "Gave PMs a natural-language interface over unified product, support, and usage data. Hours of manual synthesis, eliminated.",
-    metric: { value: "40%", label: "faster time to insight" },
-    tags: ["DevOps", "LLM", "Analytics"],
-  },
-  {
-    id: "netwitness",
-    href: "/work/netwitness",
-    index: "03",
-    year: "2023–2025",
-    role: "Lead Product Operations",
-    company: "NetWitness",
-    title: "Building a Product Org.",
-    description:
-      "Introduced a product operating model, VoC program, and analytics backbone to a cybersecurity team running on assumptions.",
-    metric: { value: "0 → 1", label: "research ops function" },
-    tags: ["Cybersecurity", "Product Ops", "VoC"],
-  },
-  {
-    id: "civix",
-    href: "/work/civix",
-    index: "04",
-    year: "2021–2023",
-    role: "Senior Product Manager",
-    company: "Civix",
-    title: "Go Elect.",
-    description:
-      "Turned fragmented state-specific election projects into a single, scalable multi-state platform.",
-    metric: { value: "−15%", label: "fraud incidents" },
-    tags: ["GovTech", "Elections", "Platform"],
-  },
-];
-
+/** My career drawn to scale, with what changed in each role. */
 export function WorkSection() {
   return (
-    <section id="work" className="px-6 md:px-8 py-28 md:py-36">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14"
-        >
-          <div>
-            <p className="text-[11px] font-mono tracking-[0.24em] uppercase text-muted mb-4">
-              §01 · Selected Work
-            </p>
-            <h2 className="font-serif italic text-5xl md:text-6xl tracking-tight text-foreground">
-              Things that shipped.
-            </h2>
-          </div>
-          <p className="text-sm text-muted max-w-sm leading-relaxed">
-            A sample of work across GovTech, cybersecurity, and DevOps. Each
-            case study has the full story, including what did not work.
+    <section id="work" className="mx-auto max-w-5xl px-8 py-24 md:py-32">
+      <h2 className="text-foreground max-w-3xl text-4xl leading-none font-semibold tracking-tighter md:text-6xl">
+        Twelve years, and what changed in each role
+      </h2>
+
+      <div className="relative mt-12 md:mt-16">
+        <div aria-hidden className={cn("text-muted mb-3 text-xs", columns)}>
+          <p className="relative h-4 lg:col-start-2">
+            {scale.map((s) => (
+              <span key={s.year} className={cn("absolute", s.at)}>
+                {s.year}
+              </span>
+            ))}
+            <span className="absolute right-0">Now</span>
           </p>
-        </motion.div>
-
-        <ul className="border-t border-border">
-          {cards.map((card, i) => (
-            <motion.li
-              key={card.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.55, ease: "easeOut", delay: i * 0.05 }}
-              className="border-b border-border"
-            >
-              <Link
-                href={card.href}
-                className="group grid grid-cols-12 items-start gap-4 md:gap-8 py-8 md:py-10 transition-colors hover:bg-surface/60 -mx-4 px-4 md:-mx-6 md:px-6 rounded-lg"
-              >
-                <div className="col-span-12 md:col-span-3 flex flex-col gap-1">
-                  <span className="text-[11px] font-mono text-muted tracking-widest">
-                    {card.index}
-                  </span>
-                  <span className="text-xs font-mono text-muted">
-                    {card.year}
-                  </span>
-                  <span className="text-xs text-muted">{card.role}</span>
-                </div>
-
-                <div className="col-span-12 md:col-span-6">
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted mb-3">
-                    {card.company}
-                  </p>
-                  <h3 className="font-serif text-3xl md:text-5xl leading-tight tracking-tight text-foreground group-hover:text-accent transition-colors">
-                    {card.title}
-                  </h3>
-                  <p className="mt-4 text-sm md:text-base text-muted max-w-lg leading-relaxed">
-                    {card.description}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {card.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[11px] font-mono tracking-wide text-muted border border-border rounded-md px-2 py-0.5"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="col-span-12 md:col-span-3 flex flex-col md:items-end md:text-right gap-1 mt-2 md:mt-0">
-                  <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted">
-                    Impact
-                  </span>
-                  <span className="display-serif text-4xl md:text-5xl text-foreground">
-                    {card.metric.value}
-                  </span>
-                  <span className="text-xs text-muted max-w-[12rem] leading-relaxed">
-                    {card.metric.label}
-                  </span>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs text-muted group-hover:text-foreground transition-colors">
-                    Read case study
-                    <span
-                      aria-hidden
-                      className="transition-transform group-hover:translate-x-0.5"
-                    >
-                      →
-                    </span>
-                  </span>
-                </div>
-              </Link>
-            </motion.li>
+        </div>
+        <ol>
+          {career.map((role, i) => (
+            <RoleRow key={role.company} role={role} order={i} />
           ))}
-        </ul>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-10 text-xs font-mono text-muted tracking-wide"
-        >
-          Additional references available on request.
-        </motion.div>
+        </ol>
       </div>
     </section>
+  );
+}
+
+function RoleRow({ role, order }: { role: Role; order: number }) {
+  const studies = role.studies.map(getCaseStudy);
+  const change = studies[0]?.change;
+
+  return (
+    <li className={cn("border-border border-t py-7 lg:items-center", columns)}>
+      <div>
+        <h3 className="text-foreground text-xl font-semibold tracking-tight">
+          {role.company}
+        </h3>
+        <p className="text-muted mt-1 text-sm leading-snug">{role.role}</p>
+        <p className="text-muted mt-1 text-sm">{role.years}</p>
+      </div>
+
+      <div
+        aria-hidden
+        className="bg-border/60 relative my-5 h-7 [--tip:0.5rem] lg:my-0 lg:h-9"
+      >
+        <motion.span
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.8 }}
+          transition={{
+            duration: 0.6,
+            delay: order * 0.05,
+            ease: [0.65, 0, 0.15, 1],
+          }}
+          className={cn(
+            "bg-foreground chev-shape absolute inset-y-0 min-w-4 origin-left",
+            role.bar
+          )}
+        />
+      </div>
+
+      <div>
+        <p className="text-foreground flex items-center gap-2 text-2xl leading-none font-semibold tracking-tight whitespace-nowrap">
+          {change ? (
+            <>
+              <span className="text-muted">{change.before}</span>
+              <Chev label="to" />
+              {change.after}
+            </>
+          ) : (
+            role.result?.value
+          )}
+        </p>
+        <p className="text-muted mt-2 text-sm">
+          {change?.label ?? role.result?.label}
+        </p>
+        {studies.length > 0 && (
+          <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
+            {studies.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/work/${s.slug}`}
+                className="text-foreground py-1 underline underline-offset-4 hover:decoration-2"
+              >
+                {s.title}
+              </Link>
+            ))}
+          </p>
+        )}
+      </div>
+    </li>
   );
 }

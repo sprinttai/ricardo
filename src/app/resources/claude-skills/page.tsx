@@ -34,27 +34,29 @@ export default function ClaudeSkillsGuide() {
       sections={[
         {
           id: "what",
-          index: "01",
-          eyebrow: "The definition",
           heading: "What a skill is.",
           content: (
             <>
               <p>
-                A skill is a markdown file, SKILL.md, with frontmatter that describes the skill and a body that describes the procedure. When marked user-invocable, it becomes a slash command in Claude Code. Typing <code>/push</code> invokes the push skill. That is it.
+                A skill is a markdown file, SKILL.md, with frontmatter that
+                describes the skill and a body that describes the procedure.
+                When marked user-invocable, it becomes a slash command in Claude
+                Code. Typing <code>/push</code> invokes the push skill. That is
+                it.
               </p>
               <GuidePullQuote>
                 Skills are procedures. Agents are judgment. Use the right tool.
               </GuidePullQuote>
               <p>
-                Skills are the mechanism you reach for when the steps are knowable up front. The agent does not need to think hard, it needs to remember to do A, then B, then C, consistently.
+                Skills are the mechanism you reach for when the steps are
+                knowable up front. The agent does not need to think hard, it
+                needs to remember to do A, then B, then C, consistently.
               </p>
             </>
           ),
         },
         {
           id: "format",
-          index: "02",
-          eyebrow: "The anatomy",
           heading: "SKILL.md explained.",
           content: (
             <>
@@ -83,7 +85,10 @@ Use when the user asks to push changes, commit, or save work.
               />
               <GuideCallout kind="key" title="The three fields that matter">
                 <p>
-                  <strong>name</strong> is the slash command. <strong>description</strong> is what Claude reads when deciding to invoke. <strong>user-invocable: true</strong> is the difference between a docs file and a working command.
+                  <strong>name</strong> is the slash command.{" "}
+                  <strong>description</strong> is what Claude reads when
+                  deciding to invoke. <strong>user-invocable: true</strong> is
+                  the difference between a docs file and a working command.
                 </p>
               </GuideCallout>
             </>
@@ -91,13 +96,12 @@ Use when the user asks to push changes, commit, or save work.
         },
         {
           id: "build",
-          index: "03",
-          eyebrow: "High-leverage first moves",
           heading: "Skills worth building first.",
           content: (
             <>
               <p>
-                Do not build a kitchen sink. Build the handful of skills that cover the work you actually do every week.
+                Do not build a kitchen sink. Build the handful of skills that
+                cover the work you actually do every week.
               </p>
               <GuideList
                 items={[
@@ -128,13 +132,12 @@ Use when the user asks to push changes, commit, or save work.
         },
         {
           id: "vs",
-          index: "04",
-          eyebrow: "Decision guide",
           heading: "Skill or agent?",
           content: (
             <>
               <p>
-                A common trap is building a skill where you actually needed an agent, or vice versa. The rule of thumb:
+                A common trap is building a skill where you actually needed an
+                agent, or vice versa. The rule of thumb:
               </p>
               <GuideList
                 items={[
@@ -157,13 +160,12 @@ Use when the user asks to push changes, commit, or save work.
         },
         {
           id: "scope",
-          index: "05",
-          eyebrow: "What makes a skill good",
           heading: "Keep it tight.",
           content: (
             <>
               <p>
-                The best skills have the same shape. One job. Clear guardrails. Refuses to go out of scope. Four principles:
+                The best skills have the same shape. One job. Clear guardrails.
+                Refuses to go out of scope. Four principles:
               </p>
               <GuideList
                 items={[
@@ -193,13 +195,13 @@ Use when the user asks to push changes, commit, or save work.
         },
         {
           id: "distribute",
-          index: "06",
-          eyebrow: "Sharing",
           heading: "Distribution via plugins.",
           content: (
             <>
               <p>
-                A single skill lives in <code>.claude/skills/</code> inside a project. To share skills across projects or teams, bundle them in a plugin and install the plugin.
+                A single skill lives in <code>.claude/skills/</code> inside a
+                project. To share skills across projects or teams, bundle them
+                in a plugin and install the plugin.
               </p>
               <GuideCodeBlock
                 label="team-skills/"
@@ -212,7 +214,9 @@ Use when the user asks to push changes, commit, or save work.
     └── component/SKILL.md`}
               />
               <p>
-                One skill plugin per team, kept on GitHub, installed by every engineer. Everyone gets the same slash commands, the same guardrails, the same voice.
+                One skill plugin per team, kept on GitHub, installed by every
+                engineer. Everyone gets the same slash commands, the same
+                guardrails, the same voice.
               </p>
             </>
           ),

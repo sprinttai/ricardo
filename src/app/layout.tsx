@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Instrument_Serif } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { MotionProvider } from "@/components/MotionProvider";
+import { PageTransitions } from "@/components/PageTransitions";
 import "./globals.css";
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ricardobuilds.com"),
@@ -57,7 +50,8 @@ const jsonLd = {
   "@type": "Person",
   name: "Ricardo Ramirez",
   url: "https://ricardobuilds.com",
-  image: "https://ricardobuilds.com/brand/headshots/ricardo-ramirez-product-builder.jpg",
+  image:
+    "https://ricardobuilds.com/brand/headshots/ricardo-ramirez-product-builder.jpg",
   jobTitle: "Product Builder",
   description:
     "Product Builder and Founder of Sprintt with 10+ years shipping B2C, B2B, and B2B2C SaaS products across GovTech, cybersecurity, and DevOps.",
@@ -71,13 +65,14 @@ const jsonLd = {
     "@type": "Organization",
     name: "Sprintt",
     url: "https://sprintt.ai",
-    description: "AI consulting firm specializing in product strategy and operating models.",
+    description:
+      "AI consulting firm specializing in product strategy and operating models.",
   },
   address: {
     "@type": "PostalAddress",
-    "addressLocality": "Freeport",
-    "addressRegion": "FL",
-    "addressCountry": "US",
+    addressLocality: "Freeport",
+    addressRegion: "FL",
+    addressCountry: "US",
   },
   areaServed: [
     "Freeport, FL",
@@ -113,14 +108,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <MotionProvider>{children}</MotionProvider>
+        <PageTransitions />
+      </body>
       <GoogleAnalytics gaId="G-4YT55G52GD" />
     </html>
   );

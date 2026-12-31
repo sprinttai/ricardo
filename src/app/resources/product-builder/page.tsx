@@ -30,40 +30,51 @@ export default function ProductBuilderGuide() {
   return (
     <GuideLayout
       resource={resource}
-      featured
       lead="The PM title was invented for a world where shipping a product required many specialists, and a role whose job was to keep them all pointed in one direction. That world is gone. AI collapsed the specialist dependency in a single year. What is taking the role's place I call the Product Builder, and it is the most important role in software for the next decade."
       sections={[
         {
           id: "why",
-          index: "01",
-          eyebrow: "The shift",
           heading: "Why this role exists.",
           content: (
             <>
               <p>
-                For twenty years, the PM role was defined by <em>influence without authority</em>. You could not write the code. You could not design the interface. You could not run the research panel. Your leverage was the ability to align people who could, and ship what emerged from that alignment.
+                For twenty years, the PM role was defined by{" "}
+                <em>influence without authority</em>. You could not write the
+                code. You could not design the interface. You could not run the
+                research panel. Your leverage was the ability to align people
+                who could, and ship what emerged from that alignment.
               </p>
               <p>
-                That role existed because building was the constraint. Code took long. Design took longer. Research needed a team. Every new idea was expensive to test. Coordination was the only way to bend the cost curve, and coordination is a full-time job.
+                That role existed because building was the constraint. Code took
+                long. Design took longer. Research needed a team. Every new idea
+                was expensive to test. Coordination was the only way to bend the
+                cost curve, and coordination is a full-time job.
               </p>
               <p>
-                AI did not make coordination obsolete. It made the constraint move. A skilled operator can now write production code, generate design variations, synthesize customer interviews, draft launch copy, and instrument telemetry, often in a single session. The expensive part is no longer the doing. It is <em>knowing what is worth doing</em>.
+                AI did not make coordination obsolete. It made the constraint
+                move. A skilled operator can now write production code, generate
+                design variations, synthesize customer interviews, draft launch
+                copy, and instrument telemetry, often in a single session. The
+                expensive part is no longer the doing. It is{" "}
+                <em>knowing what is worth doing</em>.
               </p>
               <GuidePullQuote attribution="RDR, after a year of watching the role change">
-                The constraint used to be labor. Now it is judgment. The best operators learn to hold both.
+                The constraint used to be labor. Now it is judgment. The best
+                operators learn to hold both.
               </GuidePullQuote>
             </>
           ),
         },
         {
           id: "responsibilities",
-          index: "02",
-          eyebrow: "The work",
           heading: "What a Product Builder actually owns.",
           content: (
             <>
               <p>
-                This is not a PM with a Cursor tab open. It is a redefined scope of ownership. A Product Builder holds all six of the following at once. A few, many PMs do today. The rest is where the role diverges.
+                This is not a PM with a Cursor tab open. It is a redefined scope
+                of ownership. A Product Builder holds all six of the following
+                at once. A few, many PMs do today. The rest is where the role
+                diverges.
               </p>
               <GuideList
                 items={[
@@ -95,7 +106,11 @@ export default function ProductBuilderGuide() {
               />
               <GuideCallout kind="key" title="The signature move">
                 <p>
-                  A PM writes a spec and hands it to a team. A Product Builder writes the spec, then builds the first version themselves with AI as leverage, so by the time engineers engage, the idea has met reality. This is faster, cheaper, and produces better engineering collaboration.
+                  A PM writes a spec and hands it to a team. A Product Builder
+                  writes the spec, then builds the first version themselves with
+                  AI as leverage, so by the time engineers engage, the idea has
+                  met reality. This is faster, cheaper, and produces better
+                  engineering collaboration.
                 </p>
               </GuideCallout>
             </>
@@ -103,13 +118,12 @@ export default function ProductBuilderGuide() {
         },
         {
           id: "comparison",
-          index: "03",
-          eyebrow: "Side by side",
           heading: "PM versus Product Builder.",
           content: (
             <>
               <p>
-                The titles look similar. The jobs are not. Six dimensions where the role diverges:
+                The titles look similar. The jobs are not. Six dimensions where
+                the role diverges:
               </p>
               <GuideComparison
                 left="Traditional PM"
@@ -148,20 +162,24 @@ export default function ProductBuilderGuide() {
                 ]}
               />
               <p>
-                The PM role is not going away. It is being refactored. Teams that used to have three PMs and fifteen engineers will have one Product Builder and twelve engineers, shipping faster with less thrash. The operator who can hold the full picture wins.
+                The PM role is not going away. It is being refactored. Teams
+                that used to have three PMs and fifteen engineers will have one
+                Product Builder and twelve engineers, shipping faster with less
+                thrash. The operator who can hold the full picture wins.
               </p>
             </>
           ),
         },
         {
           id: "skills",
-          index: "04",
-          eyebrow: "The stack",
           heading: "Skills that matter, skills that do not.",
           content: (
             <>
               <p>
-                A Product Builder is not trying to be a 10x engineer. They need enough craft to build with AI, spot bad output, and earn credibility with the people who do this for a living. The real stack is shorter than people think.
+                A Product Builder is not trying to be a 10x engineer. They need
+                enough craft to build with AI, spot bad output, and earn
+                credibility with the people who do this for a living. The real
+                stack is shorter than people think.
               </p>
               <GuideList
                 items={[
@@ -193,7 +211,10 @@ export default function ProductBuilderGuide() {
               />
               <GuideCallout kind="watch" title="What is not on the list">
                 <p>
-                  Certifications. Stakeholder management frameworks. RICE pedantry. Six-quadrant prioritization worksheets. These matter where coordination is the job. Coordination is no longer the job.
+                  Certifications. Stakeholder management frameworks. RICE
+                  pedantry. Six-quadrant prioritization worksheets. These matter
+                  where coordination is the job. Coordination is no longer the
+                  job.
                 </p>
               </GuideCallout>
             </>
@@ -201,13 +222,13 @@ export default function ProductBuilderGuide() {
         },
         {
           id: "fit",
-          index: "05",
-          eyebrow: "Self-check",
           heading: "Who it is for. Who it is not.",
           content: (
             <>
               <p>
-                The role is not for everyone, and pretending it is does a disservice to the people it genuinely fits. Two filters I have seen work:
+                The role is not for everyone, and pretending it is does a
+                disservice to the people it genuinely fits. Two filters I have
+                seen work:
               </p>
               <GuideList
                 items={[
@@ -222,20 +243,20 @@ export default function ProductBuilderGuide() {
                 ]}
               />
               <p className="text-foreground">
-                If both are yes, this role will be the most leverage you have had in your career.
+                If both are yes, this role will be the most leverage you have
+                had in your career.
               </p>
             </>
           ),
         },
         {
           id: "how",
-          index: "06",
-          eyebrow: "Practical",
           heading: "How to become one, in 90 days.",
           content: (
             <>
               <p>
-                Not a syllabus. A set of weekly moves that compound. Pick one per week until they are all live.
+                Not a syllabus. A set of weekly moves that compound. Pick one
+                per week until they are all live.
               </p>
               <GuideList
                 items={[
@@ -270,22 +291,29 @@ export default function ProductBuilderGuide() {
         },
         {
           id: "hard",
-          index: "07",
-          eyebrow: "The part nobody says out loud",
           heading: "Accountability is the hard part.",
           content: (
             <>
               <p>
-                The skills are learnable. The tools are cheap. The mindset is the bottleneck, and the mindset is not complicated. It is a willingness to own outcomes you do not fully control.
+                The skills are learnable. The tools are cheap. The mindset is
+                the bottleneck, and the mindset is not complicated. It is a
+                willingness to own outcomes you do not fully control.
               </p>
               <p>
-                Every Product Builder I trust has shipped things that failed, in public, and stayed to fix them. That is not a personality trait. It is a decision you make before the launch so you do not have to make it during the postmortem.
+                Every Product Builder I trust has shipped things that failed, in
+                public, and stayed to fix them. That is not a personality trait.
+                It is a decision you make before the launch so you do not have
+                to make it during the postmortem.
               </p>
               <GuidePullQuote attribution="If you remember one thing">
-                The best Product Builders are not the deepest specialists. They are the ones who can hold the full picture, and the bill when something breaks.
+                The best Product Builders are not the deepest specialists. They
+                are the ones who can hold the full picture, and the bill when
+                something breaks.
               </GuidePullQuote>
               <p>
-                If you are already doing half the list above, quietly, and wondering why your title does not describe the work, this is why. The role you are doing has a name now. Use it.
+                If you are already doing half the list above, quietly, and
+                wondering why your title does not describe the work, this is
+                why. The role you are doing has a name now. Use it.
               </p>
             </>
           ),

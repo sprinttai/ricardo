@@ -8,7 +8,7 @@ export async function POST(request: Request) {
   if (!name || !email || !message) {
     return NextResponse.json(
       { error: "All fields are required." },
-      { status: 400 },
+      { status: 400 }
     );
   }
 
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   if (!apiKey) {
     return NextResponse.json(
       { error: "Contact form is not configured. Please email directly." },
-      { status: 500 },
+      { status: 500 }
     );
   }
 
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     console.error("Resend error:", error);
     return NextResponse.json(
       { error: error.message ?? "Failed to send. Please try again." },
-      { status: 500 },
+      { status: 500 }
     );
   }
 

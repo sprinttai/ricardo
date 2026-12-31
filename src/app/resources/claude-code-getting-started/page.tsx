@@ -34,8 +34,6 @@ export default function ClaudeCodeGettingStarted() {
       sections={[
         {
           id: "need",
-          index: "01",
-          eyebrow: "Before you open it",
           heading: "What you actually need.",
           content: (
             <>
@@ -55,7 +53,7 @@ export default function ClaudeCodeGettingStarted() {
                   },
                   {
                     term: "One sentence of intent",
-                    desc: "Not a spec. A sentence. \"I want a Next.js portfolio with a contact form.\" That is enough to start. The rest emerges.",
+                    desc: 'Not a spec. A sentence. "I want a Next.js portfolio with a contact form." That is enough to start. The rest emerges.',
                   },
                 ]}
               />
@@ -64,16 +62,20 @@ export default function ClaudeCodeGettingStarted() {
         },
         {
           id: "first",
-          index: "02",
-          eyebrow: "Your opening move",
           heading: "Context first. Tasks second.",
           content: (
             <>
               <p>
-                The most important thing to understand: Claude Code reads your project context automatically. It knows what files exist, what stack you are on, what conventions you have already set. You do not need to paste code in.
+                The most important thing to understand: Claude Code reads your
+                project context automatically. It knows what files exist, what
+                stack you are on, what conventions you have already set. You do
+                not need to paste code in.
               </p>
               <p>
-                Start with context, not requests. Tell it what you are trying to do and the constraints that matter. A CLAUDE.md file in your project root is the single highest-leverage move you can make. It is read at the start of every session, forever.
+                Start with context, not requests. Tell it what you are trying to
+                do and the constraints that matter. A CLAUDE.md file in your
+                project root is the single highest-leverage move you can make.
+                It is read at the start of every session, forever.
               </p>
               <GuideCodeBlock
                 label="CLAUDE.md · minimal starting point"
@@ -98,7 +100,9 @@ Portfolio site for Jane Doe.
               />
               <GuideCallout kind="key" title="The first message move">
                 <p>
-                  Lead with intent, stack, and constraints. Ask Claude Code to read CLAUDE.md and then scaffold the initial shape. You will save yourself hours of correction over the next week.
+                  Lead with intent, stack, and constraints. Ask Claude Code to
+                  read CLAUDE.md and then scaffold the initial shape. You will
+                  save yourself hours of correction over the next week.
                 </p>
               </GuideCallout>
             </>
@@ -106,16 +110,20 @@ Portfolio site for Jane Doe.
         },
         {
           id: "work",
-          index: "03",
-          eyebrow: "The working relationship",
           heading: "How to work with it, not just use it.",
           content: (
             <>
               <p>
-                The most common mistake new users make is treating Claude Code like a code generator. You paste a request, it produces code, you copy the output somewhere. That workflow misses the point entirely.
+                The most common mistake new users make is treating Claude Code
+                like a code generator. You paste a request, it produces code,
+                you copy the output somewhere. That workflow misses the point
+                entirely.
               </p>
               <p>
-                Claude Code is a collaborator. It maintains context across the whole session. Ask it to build something, review what it built, push back on what you do not like, ask it to explain decisions you do not understand. The back-and-forth is where the value is.
+                Claude Code is a collaborator. It maintains context across the
+                whole session. Ask it to build something, review what it built,
+                push back on what you do not like, ask it to explain decisions
+                you do not understand. The back-and-forth is where the value is.
               </p>
               <GuideList
                 items={[
@@ -125,11 +133,11 @@ Portfolio site for Jane Doe.
                   },
                   {
                     term: "Ask for reasoning before accepting architecture",
-                    desc: "\"Before you implement, tell me why this shape over two alternatives.\" Forces explicit tradeoffs. You catch bad defaults early.",
+                    desc: '"Before you implement, tell me why this shape over two alternatives." Forces explicit tradeoffs. You catch bad defaults early.',
                   },
                   {
                     term: "Describe what is wrong specifically",
-                    desc: "Not \"this does not work.\" Rather: \"the form submits twice on double-click. The handler is not debounced and does not disable the button on submit.\"",
+                    desc: 'Not "this does not work." Rather: "the form submits twice on double-click. The handler is not debounced and does not disable the button on submit."',
                   },
                   {
                     term: "Run commands inline",
@@ -146,30 +154,34 @@ Portfolio site for Jane Doe.
         },
         {
           id: "expect",
-          index: "04",
-          eyebrow: "The first week",
           heading: "What to expect.",
           content: (
             <>
               <p>
-                First sessions are often disorienting. The tool moves fast and makes decisions without always asking for approval. That is by design. It is trying to be useful, not cautious. You will develop a feel for when to let it run and when to pause and ask for an explanation.
+                First sessions are often disorienting. The tool moves fast and
+                makes decisions without always asking for approval. That is by
+                design. It is trying to be useful, not cautious. You will
+                develop a feel for when to let it run and when to pause and ask
+                for an explanation.
               </p>
               <p>
-                Expect to course-correct. The agent will occasionally make assumptions you disagree with. This is normal. Correct it clearly and specifically. It will adjust.
+                Expect to course-correct. The agent will occasionally make
+                assumptions you disagree with. This is normal. Correct it
+                clearly and specifically. It will adjust.
               </p>
               <GuidePullQuote>
-                By the end of a focused two-hour session, most people have shipped something real. That pace is the point.
+                By the end of a focused two-hour session, most people have
+                shipped something real. That pace is the point.
               </GuidePullQuote>
               <p>
-                If you are moving slower than that, the bottleneck is usually prompt clarity or scope management, not the tool.
+                If you are moving slower than that, the bottleneck is usually
+                prompt clarity or scope management, not the tool.
               </p>
             </>
           ),
         },
         {
           id: "pitfalls",
-          index: "05",
-          eyebrow: "Avoidable pain",
           heading: "Common pitfalls, and the fix.",
           content: (
             <>
@@ -177,7 +189,7 @@ Portfolio site for Jane Doe.
                 items={[
                   {
                     term: "Vague first message",
-                    desc: "\"Build me a site\" gets you a generic site. Specify stack, intent, and constraints. Write CLAUDE.md before the first task.",
+                    desc: '"Build me a site" gets you a generic site. Specify stack, intent, and constraints. Write CLAUDE.md before the first task.',
                   },
                   {
                     term: "Accepting all file edits blind",
@@ -185,7 +197,7 @@ Portfolio site for Jane Doe.
                   },
                   {
                     term: "Letting scope creep in real time",
-                    desc: "Claude will happily implement everything you mention. If you say \"also, while you're there…\" three times, you have a bloated commit. Save those for new sessions.",
+                    desc: 'Claude will happily implement everything you mention. If you say "also, while you\'re there…" three times, you have a bloated commit. Save those for new sessions.',
                   },
                   {
                     term: "Never using memory",
@@ -195,7 +207,9 @@ Portfolio site for Jane Doe.
               />
               <GuideCallout kind="watch" title="One rule I never break">
                 <p>
-                  Never let the agent commit or push on your behalf without your explicit ask. Destructive, remote-visible actions earn a review. Always.
+                  Never let the agent commit or push on your behalf without your
+                  explicit ask. Destructive, remote-visible actions earn a
+                  review. Always.
                 </p>
               </GuideCallout>
             </>
@@ -203,13 +217,12 @@ Portfolio site for Jane Doe.
         },
         {
           id: "milestone",
-          index: "06",
-          eyebrow: "Where you should land",
           heading: "The first-week milestone.",
           content: (
             <>
               <p>
-                You are doing this right if, one week in, all of the following are true:
+                You are doing this right if, one week in, all of the following
+                are true:
               </p>
               <GuideList
                 items={[
