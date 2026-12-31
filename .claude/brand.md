@@ -14,11 +14,11 @@
 ## Typography
 - Font: Geist Sans (`font-sans`)
 - Headings: `font-semibold tracking-tight`
-  - h1: `text-6xl md:text-8xl`
+  - h1: `text-5xl sm:text-6xl md:text-8xl tracking-tighter`
   - h2: `text-4xl`
   - h3: `text-lg`
 - Body: `text-base leading-relaxed text-muted`
-- Labels: `text-xs tracking-widest uppercase text-muted`
+- Labels: sentence case, `text-sm`. No all-caps eyebrow labels above headings.
 
 ## Spacing
 - Page padding: `px-8`
@@ -32,15 +32,21 @@
 - Cards: `rounded-xl`
 - Small elements: `rounded-md`
 
-## Motion (Framer Motion)
-- Entrance: `initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}`
-- Duration: `0.4s–0.6s`, easing: `easeOut`
-- Stagger children: `0.1s` delay between items
-- No loops, no autoplay — only on mount or scroll-into-view
+## The chevron
+- Borrowed from the Sprintt logo, and the one device on the site. It always means "this became that" or "this led to that".
+- `Chev` stands for "to" between a before and an after. `chev-shape` and `chev-notch` (globals.css) cut blocks into chevrons. `--tip` sets the point.
+- Use it large and solid. Never as scattered decoration, a pattern or a field of small marks.
+
+## Motion
+- **One look per idea.** A reader should get each section without scrolling through steps. No pinned or scroll-played scenes.
+- Entrances play once and quickly: the results board opens, the year lines up, career bars draw, the phones fan out.
+- Page changes and the phone menu wipe across, led by a chevron.
+- Easing: `cubic-bezier(0.65, 0, 0.15, 1)`, 0.3s to 0.9s.
+- No dots, particles, circle reveals, loops or autoplay. No fade-up on every section. Everything must read with motion turned off.
 
 ## Visual Tone
 Clean, editorial, minimal. Large type does the work — no decorative elements.
-Lots of whitespace. Black CTAs, no color noise. Inspired by Notion, Framer, Linear light mode.
+Lots of whitespace. Black CTAs, no color noise. Lists and rules over grids of cards. Signature elements: the before and after board, the career drawn to scale, and the deck that ships. Inspired by Notion, Framer, Linear light mode.
 
 ## Brand Assets
 

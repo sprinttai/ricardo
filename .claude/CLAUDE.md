@@ -6,7 +6,7 @@ Personal portfolio for Ricardo Ramirez, Product Builder and Founder & Lead AI Co
 - Next.js 15 (App Router)
 - TypeScript
 - Tailwind CSS v4 (Chalk palette — off-white + rich black)
-- Framer Motion for animations (homepage sections only)
+- Framer Motion for the deck, demos and one-time entrances. Chevron wipes are CSS.
 - Geist font (via `geist` npm package)
 - Resend for contact form email delivery
 
@@ -17,8 +17,9 @@ Personal portfolio for Ricardo Ramirez, Product Builder and Founder & Lead AI Co
 - `npm run format` — run Prettier
 
 ## Routes
-- `/` — Homepage (Hero, Work, About teaser, Sprintt, Resources teaser, Contact)
+- `/` — Homepage (Hero with before and after, Sprintt, Work timeline, Demos, Chasten, About teaser, Resources teaser, Contact)
 - `/about` — Dedicated About page (headshot, bio, full career timeline, skills, dual CTA)
+- `/work/govtech-delivery` — Case study: Give the Week Back (confidential client: never name the company, its people or its program)
 - `/work/govtech-ai` — Case study: Government Simplified (Confidential via Sprintt)
 - `/work/cloudbees` — Case study: Talk to Your Data
 - `/work/netwitness` — Case study: Building a Product Org
@@ -34,15 +35,27 @@ Personal portfolio for Ricardo Ramirez, Product Builder and Founder & Lead AI Co
 - `/api/contact` — POST endpoint, sends email via Resend
 
 ## Key Components
-- `NavBar` — fixed, scroll-aware, mobile drawer. About links to `/about`.
-- `HeroSection` — dot grid bg, staggered animations, scroll indicator (fades on scroll)
-- `WorkSection` — 4 case study cards, order driven by `src/lib/case-studies.ts`
-- `AboutSection` — two-col: bio left, headshot right, Sprintt role
-- `SprinttSection` — Sprintt logo + services, links to sprintt.ai
-- `ResourcesTeaser` — featured card + 3 guide cards + "View all"
-- `ContactSection` — form with name/email/message, calls /api/contact
-- `CaseStudyNav` — prev/next between case studies, driven by `src/lib/case-studies.ts`
-- `ResourceLayout` — shared layout for all resource guide pages
+- `PageShell`: skip link, `NavBar`, main landmark, `SiteFooter`. Wraps every page.
+- `HeroSection` and `ResultsBoard`: who Ricardo is and three before and after results, on one screen
+- `Chev`: the Sprintt double chevron, used for "to" between two figures
+- `chasten/ChastenSection`: Ricardo's own app. Screens in `public/chasten` must match the current release.
+- `SprinttSection`: one confidential client's year (`sprintt/YearTrack`), then client websites (`sprintt/SiteStrip`, driven by `src/lib/sites.ts`)
+- `PageTransitions`: page changes wipe across led by a chevron, using the View Transitions API
+- `NavBar`: turns black over any section with `data-nav="dark"`
+- `Timeline`: dated milestones on a case study
+- `deck/Deck`: signature element. A slide deck whose "Ship it" button turns each slide into a working demo. Slide copy lives in `deck/slides.ts`.
+- `demos/`: one interactive demo per case study (`PipelineDemo`, `IntakeDemo`, `AskDemo`, `PrioritizeDemo`, `FlagsDemo`), mapped by slug in `demos/index.tsx`. Used in the deck and on each case study page. Sample data only.
+- `WorkSection`: career drawn to scale with the result of each role, driven by `src/lib/career.ts` and `src/lib/case-studies.ts`
+- `DemoSection`: holds the deck
+- `CaseStudyLayout`: shared layout for all `/work/*` pages. Pages supply content only.
+- `CaseStudyNav`: prev/next between case studies, driven by `src/lib/case-studies.ts`
+- `ContentSection`: sticky heading beside long-form content
+- `ResourceLayout`: shared layout for all resource guide pages
+- `ResourceList`: guide rows, driven by `src/lib/resources.ts`
+- `AboutSection`, `ResourcesTeaser`, `ContactSection`: homepage sections
+- `SprinttCta`, `AboutCta`: black closing bands on inner pages
+- `MotionProvider`: makes Framer Motion respect reduced motion
+- About page data (experience, skills, certifications) lives in `src/lib/experience.ts`
 
 ## Environment Variables
 Required in Vercel dashboard (Production + Preview + Development):
@@ -68,7 +81,7 @@ Committed (no secrets):
 - Components in PascalCase, utilities in camelCase
 - Keep files under 200 lines — split if larger
 - Tailwind only — no inline styles
-- Tailwind v4: use `@import "tailwindcss"` and `@theme` block in globals.css. Never use v3 directives (`@tailwind base` etc.)
+- Tailwind v4: use `@import "tailwindcss"` and `@theme` block in globals.css. Font tokens are `--font-sans` and `--font-mono`. Element defaults go in `@layer base` or they override utilities. Never use v3 directives (`@tailwind base` etc.)
 - postcss.config.js uses `@tailwindcss/postcss` (not `tailwindcss` directly)
 
 ## Writing
@@ -77,7 +90,7 @@ Committed (no secrets):
 ## Design
 Read `.claude/brand.md` before any UI work.
 - Palette: Chalk (off-white bg, rich black text/accents)
-- Motion: subtle, purposeful — entrance animations only, no loops, `whileInView` with `once: true`
+- Motion: one look per idea, one-time entrances, chevron wipes. No dots, scroll-played scenes, loops or autoplay. See brand.md
 - Typography: Geist Sans, tight tracking on headings (`tracking-tight`)
 - Max content width: `max-w-5xl mx-auto`
 - Section padding: `py-32` desktop, `py-24` on inner page sections

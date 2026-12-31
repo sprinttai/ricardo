@@ -1,111 +1,46 @@
-"use client";
+import Image from "next/image";
+import headshot from "../../public/brand/headshots/ricardo-ramirez-product-builder.jpg";
+import { ResultsBoard } from "./ResultsBoard";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0 },
-};
-
+/** Who I am and what I change, on one screen. */
 export function HeroSection() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <section className="relative flex flex-col justify-center min-h-screen overflow-hidden">
-      {/* Dot grid background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(circle, #D4D4D8 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      {/* Fade out the grid toward the bottom */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-transparent to-background" />
+    <section className="mx-auto max-w-5xl px-8 pt-22 pb-20 md:pt-28 md:pb-28">
+      <h1 className="text-foreground text-[clamp(2.25rem,10.4vw,3.5rem)] leading-[0.98] font-semibold tracking-tighter md:text-7xl md:leading-[0.98]">
+        Strategy without execution is just a slide deck.
+      </h1>
 
-      <div className="relative px-8 max-w-5xl mx-auto w-full pt-24">
-        <motion.div
-          initial="hidden"
-          animate="show"
-          transition={{ staggerChildren: 0.12 }}
-          className="flex flex-col"
-        >
-          <motion.p
-            variants={fadeUp}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="text-sm text-muted tracking-widest uppercase mb-6"
+      <div className="mt-6 flex flex-col gap-6 md:mt-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-4">
+          <Image
+            src={headshot}
+            alt=""
+            priority
+            sizes="64px"
+            className="size-14 shrink-0 rounded-full object-cover object-top md:size-16"
+          />
+          <p className="text-foreground max-w-md text-base leading-snug md:text-lg">
+            I&apos;m Ricardo Ramirez. I take AI products from discovery to
+            delivery, and I own what ships.
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-6">
+          <a
+            href="#contact"
+            className="bg-foreground text-background hover:bg-accent/85 rounded-lg px-6 py-3 text-sm font-medium transition-colors"
           >
-            Product Builder · Founder & Lead AI Consultant
-          </motion.p>
-
-          <motion.h1
-            variants={fadeUp}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-6xl md:text-8xl font-semibold tracking-tight text-foreground leading-none mb-8"
+            Get in touch
+          </a>
+          <a
+            href="#work"
+            className="text-foreground text-sm font-medium underline underline-offset-4 hover:decoration-2"
           >
-            Ricardo<br />Ramirez
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUp}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="text-lg text-muted max-w-xl leading-relaxed mb-12"
-          >
-            Strategy without execution is just a slide deck. I close that gap: from discovery to delivery, with the accountability to own what ships.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUp}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="flex items-center gap-4"
-          >
-            <a
-              href="#work"
-              className="inline-flex items-center px-6 py-3 bg-foreground text-background text-sm font-medium rounded-lg hover:bg-accent transition-colors"
-            >
-              View Work
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center px-6 py-3 border border-border text-foreground text-sm font-medium rounded-lg hover:bg-surface transition-colors"
-            >
-              Get in Touch
-            </a>
-          </motion.div>
-        </motion.div>
+            See my work
+          </a>
+        </div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: scrolled ? 0 : 1 }}
-        transition={{ delay: scrolled ? 0 : 1.2, duration: 0.4 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
-      >
-        <span className="text-xs text-muted tracking-widest uppercase">Scroll</span>
-        <motion.svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-muted"
-          animate={{ y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-        >
-          <path d="M12 5v14M5 12l7 7 7-7" />
-        </motion.svg>
-      </motion.div>
+      <ResultsBoard />
     </section>
   );
 }

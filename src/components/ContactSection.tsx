@@ -1,9 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useState } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
+
+const field =
+  "w-full rounded-lg border border-muted bg-white px-4 py-3 text-base text-foreground placeholder:text-muted";
+const fallbackError =
+  "Your message did not send. Try again, or reach me on LinkedIn.";
 
 export function ContactSection() {
   const [status, setStatus] = useState<Status>("idle");
@@ -11,122 +15,102 @@ export function ContactSection() {
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("sending");
-    setError("");
-
     const form = e.currentTarget;
-    const data = {
-      name: (form.elements.namedItem("name") as HTMLInputElement).value,
-      email: (form.elements.namedItem("email") as HTMLInputElement).value,
-      message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
-    };
+    setStatus("sending");
 
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-
-    if (res.ok) {
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!res.ok) {
+        const json = await res.json().catch(() => null);
+        throw new Error(json?.error);
+      }
       setStatus("success");
       form.reset();
-    } else {
-      const json = await res.json();
-      setError(json.error ?? "Something went wrong. Please try again.");
+    } catch (err) {
+      const message =
+        err instanceof Error && !(err instanceof TypeError) ? err.message : "";
+      setError(message || fallbackError);
       setStatus("error");
     }
   }
 
   return (
-    <section id="contact" className="px-8 py-32 max-w-5xl mx-auto border-t border-border">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="space-y-6 mb-16"
-      >
-        <p className="text-xs text-muted tracking-widest uppercase">Contact</p>
-        <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-foreground max-w-2xl leading-tight">
-          Got a problem worth solving?
-        </h2>
-        <p className="text-muted max-w-md leading-relaxed">
-          Whether you need a product leader, an AI strategy, or just want to pressure-test an idea, reach out.
-        </p>
-      </motion.div>
-
-      <motion.form
-        onSubmit={handleSubmit}
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, ease: "easeOut", delay: 0.15 }}
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl"
-      >
-        <div className="flex flex-col gap-2">
-          <label htmlFor="name" className="text-xs text-muted tracking-widest uppercase">
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            placeholder="Your name"
-            className="px-4 py-3 bg-surface border border-border rounded-lg text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-foreground/40 transition-colors"
-          />
+    <section id="contact" className="border-border border-t">
+      <div className="mx-auto grid max-w-5xl gap-12 px-8 py-24 md:grid-cols-2 md:gap-16 md:py-32">
+        <div>
+          <h2 className="text-foreground text-5xl leading-none font-semibold tracking-tighter md:text-6xl">
+            Got a problem worth solving?
+          </h2>
+          <p className="text-muted mt-6 max-w-sm text-lg leading-relaxed">
+            Whether you need a product leader, an AI strategy, or just want to
+            pressure-test an idea, reach out.
+          </p>
+          <a
+            href="https://www.linkedin.com/in/rdr7"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground mt-6 inline-block font-medium underline underline-offset-4 hover:decoration-2"
+          >
+            Message me on LinkedIn
+          </a>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="text-xs text-muted tracking-widest uppercase">
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            placeholder="your@email.com"
-            className="px-4 py-3 bg-surface border border-border rounded-lg text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-foreground/40 transition-colors"
-          />
-        </div>
-
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <label htmlFor="message" className="text-xs text-muted tracking-widest uppercase">
-            Message
-          </label>
-          <textarea
-            id="message"
-            name="message"
-            required
-            rows={5}
-            placeholder="Tell me what you're working on..."
-            className="px-4 py-3 bg-surface border border-border rounded-lg text-sm text-foreground placeholder:text-muted focus:outline-none focus:border-foreground/40 transition-colors resize-none"
-          />
-        </div>
-
-        <div className="md:col-span-2 flex items-center gap-4">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <label htmlFor="name" className="mb-2 block text-sm font-medium">
+              Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              className={field}
+            />
+          </div>
+          <div>
+            <label htmlFor="email" className="mb-2 block text-sm font-medium">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              className={field}
+            />
+          </div>
+          <div>
+            <label htmlFor="message" className="mb-2 block text-sm font-medium">
+              What are you working on?
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows={5}
+              className={field}
+            />
+          </div>
           <button
             type="submit"
             disabled={status === "sending"}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-foreground text-background text-sm font-medium rounded-lg hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-foreground text-background hover:bg-foreground/80 rounded-lg px-8 py-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {status === "sending" ? "Sending..." : "Send Message"}
-            {status !== "sending" && (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            )}
+            {status === "sending" ? "Sending..." : "Send message"}
           </button>
-
-          {status === "success" && (
-            <p className="text-sm text-muted">Message sent. I will be in touch.</p>
-          )}
-          {status === "error" && (
-            <p className="text-sm text-red-500">{error}</p>
-          )}
-        </div>
-      </motion.form>
+          <p role="status" className="text-foreground text-sm empty:hidden">
+            {status === "success" && "Message sent. I will reply by email."}
+            {status === "error" && error}
+          </p>
+        </form>
+      </div>
     </section>
   );
 }

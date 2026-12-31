@@ -9,7 +9,10 @@ export async function POST(request: Request) {
   const { name, email, message } = body;
 
   if (!name || !email || !message) {
-    return NextResponse.json({ error: "All fields are required." }, { status: 400 });
+    return NextResponse.json(
+      { error: "All fields are required." },
+      { status: 400 }
+    );
   }
 
   const { error } = await resend.emails.send({
@@ -22,7 +25,10 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error("Resend error:", error);
-    return NextResponse.json({ error: error.message ?? "Failed to send. Please try again." }, { status: 500 });
+    return NextResponse.json(
+      { error: error.message ?? "Failed to send. Please try again." },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ success: true });

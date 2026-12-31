@@ -1,34 +1,167 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #FAFAFA;
-  --color-surface: #F4F4F5;
-  --color-accent: #18181B;
-  --color-foreground: #09090B;
-  --color-muted: #71717A;
-  --color-border: #E4E4E7;
-
-  --font-family-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-family-mono: var(--font-geist-mono), monospace;
+  --color-background: #fafafa;
+  --color-surface: #f4f4f5;
+  --color-accent: #18181b;
+  --color-foreground: #09090b;
+  --color-muted: #71717a;
+  --color-border: #e4e4e7;
 }
 
-* {
-  border-color: var(--color-border);
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-feature-settings: "rlig" 1, "calt" 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme {
+  --animate-open: chev-open 0.9s cubic-bezier(0.65, 0, 0.15, 1) 0.5s both;
+  --animate-arrive: arrive 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.75s both;
+
+  @keyframes chev-open {
+    from {
+      clip-path: polygon(
+        0 0,
+        0 0,
+        var(--tip) 50%,
+        0 100%,
+        0 100%,
+        var(--tip) 50%
+      );
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      transform: translateX(-2.5rem);
+      opacity: 0;
+    }
+  }
 }
 
-::selection {
-  background: var(--color-accent);
-  color: #FAFAFA;
+/* The logo's chevron as a shape. --tip sets how far the point reaches. */
+@utility chev-shape {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--tip)) 0,
+    100% 50%,
+    calc(100% - var(--tip)) 100%,
+    0 100%,
+    var(--tip) 50%
+  );
 }
 
-html {
-  scroll-behavior: smooth;
+/* A block with the chevron cut into its left side only. */
+@utility chev-notch {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% + var(--tip)) 50%,
+    100% 100%,
+    0 100%,
+    var(--tip) 50%
+  );
+}
+
+/* Keep element defaults in the base layer so utilities can override them. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Page changes: the next page wipes over this one, led by a chevron. */
+@keyframes wipe-on {
+  from {
+    clip-path: polygon(0 0, -14% 0, 0% 50%, -14% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 114% 50%, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes wipe-back {
+  from {
+    clip-path: polygon(100% 0, 114% 0, 100% 50%, 114% 100%, 100% 100%);
+  }
+  to {
+    clip-path: polygon(100% 0, 0% 0, -14% 50%, 0% 100%, 100% 100%);
+  }
+}
+
+@keyframes give-way {
+  to {
+    filter: brightness(0.6);
+  }
+}
+
+:root {
+  --glide: cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: 0.7s var(--glide) both;
+}
+
+::view-transition-old(root) {
+  animation-name: give-way;
+}
+
+::view-transition-new(root) {
+  animation-name: wipe-on;
+}
+
+:root[data-turn="back"]::view-transition-new(root) {
+  animation-name: wipe-back;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-open[open] {
+    animation: wipe-on 0.45s var(--glide);
+  }
 }
